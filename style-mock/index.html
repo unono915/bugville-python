@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버그빌 수리공 — 그림체 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{
+  --sky:#4c2b44; --surface:#f9ce9e; --ink:#38243a; --accent:#ae4f43; --on-accent:#fff;
+  --danger:#9b3546; --success:#35614e; --mid:#8b4860; --night:#302033; --ground:#d48764;
+  --paper:#fff3cc; --shadow:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:"Galmuri11","Galmuri9",sans-serif;-webkit-font-smoothing:none}
+button{font:inherit;color:inherit}
+.app{height:100vh;display:grid;grid-template-rows:auto 1fr;gap:10px;padding:10px}
+/* HUD */
+.hud{display:flex;align-items:center;gap:10px;background:var(--surface);border:3px solid var(--ink);box-shadow:inset 0 2px 0 #fff3cc,inset 0 -3px 0 #bd775e,var(--shadow);padding:6px 12px}
+.logo{font-family:"Galmuri14","Galmuri11";font-size:20px;color:var(--accent);text-shadow:2px 2px 0 var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.chip{display:flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--ink);padding:3px 8px;font-size:14px;white-space:nowrap}
+.chip b{font-family:"Galmuri11"}
+.spacer{flex:1}
+.bar{width:110px;height:12px;border:3px solid var(--ink);background:#e7a98a;position:relative}
+.bar i{position:absolute;inset:0;width:25%;background:var(--success)}
+/* main */
+.main{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;min-height:0}
+.town{position:relative;border:3px solid var(--ink);box-shadow:var(--shadow);background:var(--sky);min-height:0;overflow:hidden}
+.town canvas{width:100%;height:100%;display:block;image-rendering:pixelated;object-fit:contain;object-position:center bottom}
+.panel{display:grid;grid-template-rows:auto 1fr auto auto;gap:8px;min-height:0}
+.box{background:var(--surface);border:3px solid var(--ink);box-shadow:inset 0 2px 0 #fff3cc,inset 0 -3px 0 #bd775e,var(--shadow)}
+.tabs{display:flex;align-items:center;gap:8px;padding:6px 10px}
+.tabs .bld{font-size:16px}
+.tag{font-size:12px;background:var(--mid);color:#fff;padding:2px 6px;border:2px solid var(--ink)}
+.editor{background:#2b1b2e;color:#f6e3c6;border:3px solid var(--ink);box-shadow:var(--shadow);font-family:"GalmuriMono11","Galmuri11",monospace;font-size:15px;line-height:1.55;padding:10px 0;overflow:auto;min-height:0}
+.ln{display:grid;grid-template-columns:34px 1fr;white-space:pre}
+.ln>span:first-child{color:#8b6a86;text-align:right;padding-right:10px}
+.ln.bug{background:rgba(155,53,70,.35)}
+.ln.cur>span:last-child::after{content:"";display:inline-block;width:8px;height:15px;background:#ffd36e;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.k{color:#ff9e7a}.s{color:#b6e388}.n{color:#ffd36e}.f{color:#8fd3ff}.c{color:#9a7f96}
+@keyframes blink{50%{opacity:0}}
+.scen{padding:8px 10px;font-size:13px}
+.scen h3{margin:0 0 6px;font-size:14px}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:4px 0;border-top:2px dashed #c98b6f}
+.row:first-of-type{border-top:0}
+.face{width:22px;height:22px;image-rendering:pixelated}
+.ok{color:var(--success)}.no{color:var(--danger)}
+.mono{font-family:"GalmuriMono11",monospace}
+.actions{display:flex;gap:8px}
+.btn{flex:1;min-height:44px;border:3px solid var(--ink);background:var(--paper);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #d9a77f,4px 4px 0 var(--ink);font-size:16px;cursor:pointer}
+.btn.run{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 2px 0 #e0806f,inset 0 -3px 0 #7a2f2a,4px 4px 0 var(--ink);flex:2}
+.palette{display:none}
+.bubble{position:absolute;background:var(--paper);border:3px solid var(--ink);padding:6px 10px;font-size:14px;box-shadow:var(--shadow);max-width:58%}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-12px;border:6px solid transparent;border-top-color:var(--ink)}
+/* title & result overlays */
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(48,32,51,.55);padding:16px}
+.card{background:var(--surface);border:3px solid var(--ink);box-shadow:inset 0 2px 0 #fff3cc,inset 0 -3px 0 #bd775e,6px 6px 0 var(--ink);padding:22px 26px;width:min(560px,100%);text-align:center}
+.big{font-family:"Galmuri14";font-size:44px;color:var(--accent);text-shadow:3px 3px 0 var(--ink);margin:4px 0}
+.sub{font-size:15px;margin-bottom:16px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.opt{border:3px solid var(--ink);background:var(--paper);padding:5px 9px;font-size:13px}
+.opt.on{background:var(--success);color:#fff}
+.lvl .opt.on{background:var(--mid)}
+.label{font-size:13px;text-align:left;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--paper);border:3px solid var(--ink);padding:8px}
+.stat b{display:block;font-size:24px;font-family:"Galmuri14"}
+.code{font-family:"GalmuriMono11";font-size:20px;letter-spacing:.1em;background:#2b1b2e;color:#ffd36e;border:3px solid var(--ink);padding:8px;margin:8px 0}
+body.v-title .overlay#title, body.v-result .overlay#result{display:flex}
+/* phone */
+@media (max-width:600px){
+  .app{padding:6px;gap:6px}
+  .logo{font-size:15px}.chip{font-size:12px;padding:2px 5px}.bar{display:none}
+  .main{grid-template-columns:1fr;grid-template-rows:38% 1fr}
+  .panel{grid-template-rows:auto 1fr auto auto auto;gap:6px}
+  .editor{font-size:13px}
+  .scen .row:nth-of-type(n+3){display:none}
+  .palette{display:flex;flex-wrap:wrap;gap:5px}
+  .palette button{min-width:44px;min-height:40px;border:3px solid var(--ink);background:#2b1b2e;color:#ffd36e;font-family:"GalmuriMono11";font-size:14px}
+  .bubble{font-size:12px}
+  .btn{font-size:14px;white-space:nowrap}
+  .big{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){.ln.cur>span:last-child::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div class="logo" data-t="logo">버그빌 수리공</div>
+    <div class="spacer"></div>
+    <div class="chip">🕘 <b>11:30</b></div>
+    <div class="chip">🪙 <b>40</b></div>
+    <div class="chip"><span data-t="fixed">복구</span> <b>1/4</b></div>
+    <div class="bar"><i></i></div>
+  </header>
+  <section class="main">
+    <div class="town"><canvas id="town" width="240" height="176"></canvas>
+      <div class="bubble" style="left:6%;top:6%" data-t="say">빵 2개 샀는데 영수증이 끝없이 길어요!</div>
+    </div>
+    <div class="panel">
+      <div class="box tabs"><span class="bld" data-t="bakery">🍞 빵집 코드</span><span class="tag" data-t="ch">변수·자료형</span><div class="spacer"></div><span class="tag" style="background:var(--danger)" data-t="broken">고장</span></div>
+      <div class="editor" id="ed"></div>
+      <div class="box scen">
+        <h3 data-t="scen">주민 시나리오</h3>
+        <div class="row"><canvas class="face" width="11" height="11" data-c="#ae4f43"></canvas><span data-t="r1">토리: 빵 2개</span><span class="mono" data-t="exp">기대 6000</span><span class="mono no">"2222…" ✗</span></div>
+        <div class="row"><canvas class="face" width="11" height="11" data-c="#35614e"></canvas><span data-t="r2">모모: 빵 5개</span><span class="mono" data-t="exp2">기대 15000</span><span class="mono no">"5555…" ✗</span></div>
+        <div class="row"><canvas class="face" width="11" height="11" data-c="#8b4860"></canvas><span data-t="r3">하루: 빵 0개</span><span class="mono" data-t="exp3">기대 0</span><span class="mono no">"0000…" ✗</span></div>
+      </div>
+      <div class="palette"><button>if</button><button>for</button><button>in</button><button>range()</button><button>int()</button><button>:</button><button>==</button><button>[ ]</button><button>⇥</button><button>⇤</button></div>
+      <div class="actions"><button class="btn" data-t="undo">↶ 되돌리기</button><button class="btn" data-t="hint">💡 힌트</button><button class="btn run" data-t="run">▶ 실행 (30분)</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="title"><div class="card">
+  <div class="sub" data-t="tag1">파이썬으로 고치는 마을</div>
+  <div class="big" data-t="logo">버그빌 수리공</div>
+  <div class="label" data-t="pick">오늘 고칠 문법</div>
+  <div class="opts"><span class="opt on" data-t="c1">변수·자료형</span><span class="opt on" data-t="c2">입출력</span><span class="opt on" data-t="c3">조건문</span><span class="opt on" data-t="c4">for</span><span class="opt" data-t="c5">while</span><span class="opt" data-t="c6">리스트</span><span class="opt" data-t="c7">딕셔너리</span><span class="opt" data-t="c8">문자열</span><span class="opt" data-t="c9">함수</span></div>
+  <div class="label" data-t="lvl">난이도</div>
+  <div class="opts lvl"><span class="opt" data-t="l1">쉬움</span><span class="opt on" data-t="l2">보통</span><span class="opt" data-t="l3">어려움</span></div>
+  <div class="actions" style="margin-top:16px"><button class="btn" data-t="seed">🎲 시드 7429</button><button class="btn run" data-t="start">▶ 마을로 출근</button></div>
+</div></div>
+
+<div class="overlay" id="result"><div class="card">
+  <div class="big" style="font-size:34px" data-t="eve">저녁 6시, 마을이 살아났어요!</div>
+  <div class="stats"><div class="stat"><span data-t="rate">복구율</span><b>4/4</b></div><div class="stat"><span data-t="left">남은 시간</span><b>1:30</b></div><div class="stat"><span data-t="coin">코인</span><b>+120</b></div></div>
+  <div class="label" data-t="done">완료 코드 (선생님께 제출)</div>
+  <div class="code">BV7-429K-Q2MN-H8</div>
+  <div class="actions"><button class="btn" data-t="deco">🌳 마을 꾸미기</button><button class="btn run" data-t="again">↻ 다른 마을</button></div>
+</div></div>
+
+<script>
+const EN={logo:"Bugville Fixer",fixed:"Fixed",say:"My receipt for 2 loaves never ends!",bakery:"🍞 Bakery code",ch:"Variables",broken:"Broken",scen:"Villager runs",r1:"Tori: 2 loaves",exp:"want 6000",r2:"Momo: 5 loaves",exp2:"want 15000",r3:"Haru: 0 loaves",exp3:"want 0",undo:"↶ Undo",hint:"💡 Hint",run:"▶ Run (30 min)",tag1:"A town you fix with Python",pick:"Today's syntax",c1:"Variables",c2:"Input/Output",c3:"if",c4:"for",c5:"while",c6:"Lists",c7:"Dicts",c8:"Strings",c9:"Functions",lvl:"Difficulty",l1:"Easy",l2:"Normal",l3:"Hard",seed:"🎲 Seed 7429",start:"▶ Go to work",eve:"6 PM — the town is alive!",rate:"Fixed",left:"Time left",coin:"Coins",done:"Completion code (hand in)",deco:"🌳 Decorate",again:"↻ New town"};
+const q=new URLSearchParams(location.search);
+if(q.get('lang')==='en'){document.documentElement.lang='en';document.querySelectorAll('[data-t]').forEach(e=>{if(EN[e.dataset.t])e.textContent=EN[e.dataset.t]})}
+document.body.classList.add('v-'+(q.get('view')||'play'));
+// editor
+const code=[
+ ['<span class="c"># 빵집 계산대</span>'],
+ ['price = <span class="n">3000</span>'],
+ ['count = input(<span class="s">"몇 개?"</span>)','bug'],
+ [''],
+ ['total = count * price','bug'],
+ ['<span class="f">print</span>(total)'],
+ ['','cur']];
+document.getElementById('ed').innerHTML=code.map((l,i)=>`<div class="ln ${l[1]||''}"><span>${i+1}</span><span>${l[0]}</span></div>`).join('');
+// faces
+document.querySelectorAll('.face').forEach(c=>{const x=c.getContext('2d');x.fillStyle='#38243a';x.fillRect(1,0,9,11);x.fillStyle='#f9ce9e';x.fillRect(2,3,7,6);x.fillStyle=c.dataset.c;x.fillRect(1,0,9,3);x.fillStyle='#38243a';x.fillRect(3,5,1,1);x.fillRect(7,5,1,1)});
+// town
+const cv=document.getElementById('town'),g=cv.getContext('2d');
+const P={sky:'#4c2b44',sky2:'#6b3a52',sky3:'#8b4860',ink:'#38243a',grass:'#35614e',grass2:'#4a7a5c',road:'#d48764',road2:'#bd775e',wall:'#f9ce9e',wall2:'#e7a98a',roof:'#ae4f43',roof2:'#8b4860',win:'#ffd36e',water:'#3f5f7a',water2:'#567d96',paper:'#fff3cc'};
+const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function house(x,y,w,h,roof,sign){R(x-1,y-1,w+2,h+2,P.ink);R(x,y,w,h,P.wall);R(x,y+h-3,w,3,P.wall2);
+  for(let i=0;i<=w/2+2;i++)R(x-2+i,y-1-i,w+4-2*i,1,i===0?P.ink:roof);R(x-3,y-1,w+6,1,P.ink);
+  R(x+3,y+5,5,5,P.ink);R(x+4,y+6,3,3,P.win);R(x+w-8,y+5,5,5,P.ink);R(x+w-7,y+6,3,3,P.win);
+  R((x+w/2-3),y+h-9,6,9,P.ink);R((x+w/2-2),y+h-8,4,8,P.roof2);if(sign)R(x+w/2-6,y+1,12,3,P.paper)}
+function lamp(x,y,on,t){R(x,y,2,16,P.ink);R(x-2,y-4,6,5,P.ink);R(x-1,y-3,4,3,on?P.win:'#7a5a6a');
+  if(on){g.globalAlpha=.25+.08*Math.sin(t/200);g.fillStyle=P.win;g.beginPath();g.arc(x+1,y,9,0,7);g.fill();g.globalAlpha=1}}
+function person(x,y,c,t,b){const o=b?Math.round(Math.sin(t/180)):0;R(x,y+o,5,8,P.ink);R(x+1,y+1+o,3,3,P.wall);R(x+1,y+4+o,3,3,c);R(x,y+o,5,1,c)}
+function draw(t){
+  // sky bands (noon: lighter warm)
+  R(0,0,240,176,P.sky);R(0,14,240,14,P.sky2);R(0,28,240,14,P.sky3);R(0,42,240,10,'#c07a6a');
+  // sun at noon
+  R(196,8,12,12,P.ink);R(197,9,10,10,P.win);
+  // ground
+  R(0,52,240,124,P.grass);for(let i=0;i<40;i++)R((i*53)%240,58+(i*37)%110,2,1,P.grass2);
+  // road
+  R(0,118,240,14,P.road);for(let i=0;i<240;i+=12)R(i+(Math.floor(i/12)%2)*6,124,6,1,P.road2);R(0,117,240,1,P.ink);R(0,132,240,1,P.ink);
+  // river + bridge
+  R(176,52,24,124,P.water);for(let i=0;i<8;i++)R(178+((i*7+(reduce?0:t/90))%20|0),60+i*14,4,1,P.water2);
+  R(170,113,36,3,P.ink);R(171,114,34,1,P.road2);R(172,116,3,6,P.ink);R(201,116,3,6,P.ink);
+  // clock tower
+  R(214,22,18,54,P.ink);R(215,23,16,53,P.wall2);R(212,16,22,7,P.roof);R(212,15,22,1,P.ink);R(218,30,10,10,P.ink);R(219,31,8,8,P.paper);R(222,33,1,4,P.ink);R(222,36,3,1,P.ink);
+  // houses
+  house(10,78,42,36,P.roof,true);     // bakery (broken)
+  house(66,84,32,30,P.roof2,false);
+  house(112,80,38,34,'#6b3a52',true);
+  // receipt ribbon unrolling out of the bakery door
+  const len=reduce?40:20+Math.floor((t/40)%40);
+  R(29,105,8,2,P.ink);
+  for(let i=0;i<len;i++){const rx=30+Math.round(Math.sin(i/5)*3),ry=107+i;if(ry>174)break;R(rx-1,ry,8,1,P.ink);R(rx,ry,6,1,P.paper);if(i%3===0)R(rx+1,ry,4,1,'#9a7f96')}
+  // smoke + alert
+  for(let i=0;i<3;i++){const sy=60-((t/30+i*12)%30);g.globalAlpha=.6;R(42+i*2,sy,4,4,'#cdb7c5');g.globalAlpha=1}
+  R(28,60,6,10,P.ink);R(29,61,4,8,P.danger||'#9b3546');R(30,62,2,4,P.paper);R(30,67,2,1,P.paper);
+  // lamps on at noon (broken) vs fixed
+  lamp(58,102,true,t);lamp(104,102,true,t);lamp(156,102,false,t);
+  // flowers
+  for(let i=0;i<6;i++){R(70+i*6,140,3,3,i===5?'#7a5a6a':'#ff9e7a');R(71+i*6,143,1,3,P.grass2)}
+  // villagers
+  person(30,120,'#ae4f43',t,true);person(88,121,'#35614e',t,false);person(140,120,'#8b4860',t,true);
+  // fixer (player)
+  const px=48;R(px,118,7,10,P.ink);R(px+1,119,5,3,P.wall);R(px+1,122,5,5,'#3f5f7a');R(px,117,7,2,'#ffd36e');R(px+6,121,3,1,'#cdb7c5');
+}
+function loop(t){draw(t);if(!reduce)requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script>
+</body>
+</html>

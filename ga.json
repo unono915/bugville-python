@@ -1,0 +1,11 @@
+{
+  "id": "bugville",
+  "title": "버그빌 수리공",
+  "version": "0.1.0",
+  "domain": "Python 3 문법 (고1 정보 기초: 변수~함수, 딕셔너리·문자열 메서드 포함)",
+  "knowledgeGoal": "수업에서 배운 파이썬 문법을 읽고, 버그를 고치고, 기능을 덧붙이며 복습·응용한다.",
+  "claims": { "knowledge": true, "agents": false },
+  "platforms": ["desktop", "phone"],
+  "i18n": { "locales": ["ko", "en"], "default": "ko" },
+  "style": { "pack": "cozy-pixel" }
+}

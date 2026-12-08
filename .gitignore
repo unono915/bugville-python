@@ -1,0 +1,9 @@
+.ga-tmp/
+qa/
+production/evidence/*.png
+production/evidence/*.webm
+node_modules/
+.DS_Store
+.omc/
+brief.md
+production/
