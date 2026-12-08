@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버그빌 수리공</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div class="logo" data-t="title">버그빌 수리공</div>
+    <div class="spacer"></div>
+    <div class="chip" id="clock" title="">🕘 <b id="clockText">09:00</b></div>
+    <div class="chip coin">🪙 <b id="coins">0</b></div>
+    <div class="chip"><span data-t="fixedLabel">복구</span> <b id="fixedText">0/0</b></div>
+    <button class="icon-btn" id="helpBtn" aria-label="안내">?</button>
+  </header>
+  <section class="main">
+    <div class="town" id="townBox">
+      <canvas id="town" width="240" height="176" aria-label="버그빌 마을"></canvas>
+      <div class="bubble" id="bubble"></div>
+      <div class="receipt" id="receipt"></div>
+    </div>
+    <div class="panel" id="panel">
+      <div class="box tabs"><span id="bName" data-t="pickBuilding">건물을 골라 주세요</span><span class="tag" id="bChapter" hidden></span><div class="spacer"></div><span class="tag" id="bState" hidden></span></div>
+      <div class="editor" id="editor">
+        <div class="empty" id="editorEmpty" data-t="editorEmpty">마을에서 ❗ 표시가 있는 건물을 누르면 그 건물을 움직이는 파이썬 코드가 여기에 열려요.</div>
+        <div class="wrap" id="edWrap" hidden>
+          <div class="lines-bg" id="linesBg"></div>
+          <div class="gutter" id="gutter"></div>
+          <pre class="hl" id="hl" aria-hidden="true"></pre>
+          <textarea class="ta" id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="코드 편집기"></textarea>
+        </div>
+      </div>
+      <div class="box scen" id="scen"><h3><span data-t="scenTitle">주민 시나리오</span><span id="scenCount"></span></h3><div id="rows"></div></div>
+      <div class="box msg" id="msg"></div>
+      <div class="palette" id="palette"></div>
+      <div class="actions">
+        <button class="btn" id="resetBtn" data-t="reset" disabled>↶ 처음 코드</button>
+        <button class="btn" id="hintBtn" data-t="hint" disabled>💡 힌트</button>
+        <button class="btn run" id="runBtn" disabled>▶ 실행</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay on" id="titleScreen" role="dialog" aria-modal="true"><div class="card">
+  <div class="sub" data-t="tagline">파이썬으로 고치는 마을</div>
+  <div class="big" data-t="title">버그빌 수리공</div>
+  <div class="label" data-t="pickChapters">오늘 고칠 문법</div>
+  <div class="opts" id="chapterOpts"></div>
+  <div class="label" data-t="pickLevel">난이도</div>
+  <div class="opts lvl" id="levelOpts"></div>
+  <div class="small" id="levelDesc"></div>
+  <div class="field"><input id="nick" maxlength="12" placeholder="닉네임 (선택)" aria-label="닉네임"><input id="seed" inputmode="numeric" maxlength="4" style="max-width:120px" aria-label="시드"></div>
+  <div class="actions" style="margin-top:14px"><button class="btn" id="diceBtn">🎲</button><button class="btn run" id="startBtn" data-t="start">▶ 마을로 출근</button></div>
+  <p class="small" id="engineNote"></p>
+</div></div>
+
+<div class="overlay" id="resultScreen" role="dialog" aria-modal="true"><div class="card">
+  <div class="big" style="font-size:32px" id="resultTitle"></div>
+  <div class="stats"><div class="stat"><span data-t="fixedLabel">복구</span><b id="rFixed"></b></div><div class="stat"><span data-t="runsLabel">실행 횟수</span><b id="rRuns"></b></div><div class="stat"><span data-t="coinsLabel">코인</span><b id="rCoins"></b></div></div>
+  <div class="label" data-t="doneCode">완료 코드 (선생님께 제출)</div>
+  <div class="code" id="rCode"></div>
+  <p class="small" id="rDetail"></p>
+  <div class="actions"><button class="btn" id="sameBtn" data-t="sameSeed">↻ 같은 마을 다시</button><button class="btn run" id="againBtn" data-t="newTown">▶ 다른 마을</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

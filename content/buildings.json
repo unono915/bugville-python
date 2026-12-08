@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "buildings": [
+    {
+      "id": "bakery",
+      "chapter": 1,
+      "name": { "ko": "빵집", "en": "Bakery" },
+      "chapterName": { "ko": "변수·자료형", "en": "Variables" },
+      "code": "# 빵집 계산대\nprice = 3000\ncount = int(input())\ntotal = count * price\nprint(total)\n",
+      "scenarios": [
+        { "who": "토리", "whoEn": "Tori", "label": { "ko": "빵 2개", "en": "2 loaves" }, "input": ["2"], "expect": "6000" },
+        { "who": "모모", "whoEn": "Momo", "label": { "ko": "빵 5개", "en": "5 loaves" }, "input": ["5"], "expect": "15000" },
+        { "who": "하루", "whoEn": "Haru", "label": { "ko": "빵 0개", "en": "0 loaves" }, "input": ["0"], "expect": "0" }
+      ],
+      "bugs": [
+        { "id": "no-int", "find": "count = int(input())", "replace": "count = input()", "lines": [3],
+          "symptom": { "ko": "빵 2개 샀는데 영수증이 끝없이 길어요!", "en": "My receipt for 2 loaves never ends!" },
+          "hint": { "ko": "input()이 돌려주는 값은 글자(문자열)예요. 글자에 숫자를 곱하면 글자가 그만큼 반복돼요. int()로 바꿔 볼까요?", "en": "input() gives text (a string). Text times a number repeats the text. Try int()." } },
+        { "id": "plus", "find": "total = count * price", "replace": "total = count + price", "lines": [4],
+          "symptom": { "ko": "빵을 안 샀는데도 3000원을 내래요!", "en": "I bought nothing and still owe 3000!" },
+          "hint": { "ko": "개수와 가격으로 총액을 구하려면 어떤 연산자가 필요할까요? + 는 더하기, * 는 곱하기예요.", "en": "Which operator turns count and price into a total? + adds, * multiplies." } },
+        { "id": "str-price", "find": "price = 3000", "replace": "price = \"3000\"", "lines": [2],
+          "symptom": { "ko": "영수증에 3000이 줄줄이 찍혀 나와요!", "en": "The receipt prints 3000 over and over!" },
+          "hint": { "ko": "따옴표로 감싼 \"3000\"은 숫자가 아니라 글자예요. 가격은 계산할 수 있는 숫자여야 해요.", "en": "\"3000\" in quotes is text, not a number. A price must be a number you can calculate with." } },
+        { "id": "print-literal", "find": "print(total)", "replace": "print(\"total\")", "lines": [5],
+          "symptom": { "ko": "영수증에 금액 대신 'total'이라고만 써 있어요.", "en": "The receipt just says 'total'." },
+          "hint": { "ko": "따옴표 안의 total은 변수가 아니라 글자 그대로예요. 변수의 값을 출력하려면 따옴표를 빼요.", "en": "\"total\" in quotes is literal text, not the variable. Drop the quotes to print its value." } }
+      ]
+    },
+    {
+      "id": "lamp",
+      "chapter": 3,
+      "name": { "ko": "가로등 거리", "en": "Lamp street" },
+      "chapterName": { "ko": "조건문", "en": "if / else" },
+      "code": "# 가로등 스위치 (hour: 0~23시)\nhour = int(input())\nif hour >= 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+      "scenarios": [
+        { "who": "정오", "whoEn": "Noon", "label": { "ko": "12시", "en": "12:00" }, "input": ["12"], "expect": "OFF" },
+        { "who": "해질녘", "whoEn": "Dusk", "label": { "ko": "18시", "en": "18:00" }, "input": ["18"], "expect": "ON" },
+        { "who": "한밤", "whoEn": "Night", "label": { "ko": "23시", "en": "23:00" }, "input": ["23"], "expect": "ON" },
+        { "who": "새벽", "whoEn": "Dawn", "label": { "ko": "5시", "en": "05:00" }, "input": ["5"], "expect": "ON" },
+        { "who": "아침", "whoEn": "Morning", "label": { "ko": "6시", "en": "06:00" }, "input": ["6"], "expect": "OFF" }
+      ],
+      "bugs": [
+        { "id": "and-or", "find": "if hour >= 18 or hour < 6:", "replace": "if hour >= 18 and hour < 6:", "lines": [3],
+          "symptom": { "ko": "밤새 가로등이 하나도 안 켜져요. 너무 어두워요!", "en": "The lamps never turn on at night!" },
+          "hint": { "ko": "18시 이상이면서 동시에 6시 미만인 시각이 있을까요? and는 둘 다 참, or는 하나만 참이어도 돼요.", "en": "Can an hour be both ≥18 and <6? and needs both; or needs just one." } },
+        { "id": "gt", "find": "hour >= 18", "replace": "hour > 18", "lines": [3],
+          "symptom": { "ko": "해 질 녘 6시에 거리가 깜깜해요.", "en": "It's pitch dark at 6 PM." },
+          "hint": { "ko": "18시 '부터' 켜져야 해요. > 와 >= 는 경계값 하나가 달라요.", "en": "Lamps go on *from* 18. > and >= differ at the boundary." } },
+        { "id": "le", "find": "hour < 6", "replace": "hour <= 6", "lines": [3],
+          "symptom": { "ko": "아침 6시인데 아직도 가로등이 켜져 있어요.", "en": "Lamps are still on at 6 AM." },
+          "hint": { "ko": "6시 '전'까지만 켜져야 해요. < 와 <= 를 비교해 보세요.", "en": "Lamps stay on only *before* 6. Compare < and <=." } },
+        { "id": "swap", "find": "    print(\"ON\")\nelse:\n    print(\"OFF\")", "replace": "    print(\"OFF\")\nelse:\n    print(\"ON\")", "lines": [4, 6],
+          "symptom": { "ko": "한낮에 가로등이 켜지고 밤엔 꺼져요!", "en": "Lamps glow at noon and go dark at night!" },
+          "hint": { "ko": "조건이 참일 때 실행되는 쪽은 if 아래, 거짓일 때는 else 아래예요.", "en": "The if block runs when the condition is true; else runs when it is false." } }
+      ]
+    }
+  ]
+}
