@@ -72,7 +72,9 @@ $("startBtn").onclick = () => { if (!/^\d{4}$/.test(S.seed)) S.seed = randSeed()
 
 // ---------- 한 판 시작 ----------
 function mutate(b, rng, level) {
-  const order = b.bugs.map((x) => x).sort(() => rng() - 0.5);
+  // 시드 고정 Fisher–Yates: 어느 브라우저에서도 같은 시드면 같은 버그
+  const order = b.bugs.slice();
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const want = level === "hard" ? 2 : 1;
   let code = b.code; const used = [];
   for (const bug of order) {
@@ -111,7 +113,7 @@ function openBuilding(b) {
   setMsg(b.fixed ? T("alreadyFixed") : "", false);
   say("<b>" + b.def.name[LANG] + "</b> — " + (b.fixed ? T("thanks") : b.bugs[0].symptom[LANG]));
   for (const id of ["resetBtn", "hintBtn"]) $(id).disabled = b.fixed;
-  $("hintBtn").disabled = b.fixed || S.level === "hard" || b.hintShown;
+  $("hintBtn").disabled = !hintAllowed(b);
   setRunBtn();
 }
 function closeBuilding() {
@@ -236,10 +238,17 @@ function hideReceipt() { $("receipt").style.display = "none"; }
 // ---------- 힌트·초기화 ----------
 $("hintBtn").onclick = () => {
   if (!current || current.fixed) return;
-  current.hintShown = true; day.hints++; spend(HINT_COST);
+  if (!hintAllowed(current)) return;
+  const free = day.level === "easy";
+  current.hintShown = true; current.hintUsed = true; day.hints++; if (!free) spend(HINT_COST);
   editor.mark(hintLines(current), []);
   say("💡 " + current.bugs.map((x) => x.hint[LANG]).join(" / "));
-  $("hintBtn").disabled = true; updateHud(); checkEnd();
+  $("hintBtn").disabled = !hintAllowed(current); updateHud(); checkEnd();
+};
+// 쉬움: 힌트(개념 설명)는 무료로 언제든. 보통: 1시간, 한 번. 어려움: 없음.
+function hintAllowed(b) {
+  if (!b || b.fixed || !day || day.ended || day.level === "hard") return false;
+  return day.level === "easy" || !b.hintUsed;
 };
 $("resetBtn").onclick = () => {
   if (!current) return;
@@ -300,10 +309,11 @@ function toast(text, bad = false) { const t = $("toast"); t.textContent = text; 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- 팔레트 (휴대폰) ----------
-for (const [label, text] of [["if", "if "], ["for", "for "], ["in", " in "], ["range()", "range()"], ["int()", "int()"], ["print()", "print()"], [":", ":"], ["==", " == "], ["\"\"", "\"\""], ["[ ]", "[]"], ["⇥", "    "], ["⏎", "\n"]]) {
+for (const [label, text] of [["if", "if "], ["for", "for "], ["in", " in "], ["range()", "range()"], ["int()", "int()"], ["print()", "print()"], [":", ":"], ["==", " == "], ["\"\"", "\"\""], ["[ ]", "[]"], ["⇥", "    "], ["⇤", "DEDENT"], ["⏎", "NEWLINE"]]) {
   const b = document.createElement("button"); b.textContent = label; b.setAttribute("aria-label", label);
-  b.onmousedown = (e) => e.preventDefault();
-  b.onclick = () => editor.insert(text); $("palette").appendChild(b);
+  b.onpointerdown = (e) => e.preventDefault(); b.onmousedown = (e) => e.preventDefault();
+  b.onclick = () => (text === "NEWLINE" ? editor.newline() : text === "DEDENT" ? editor.dedent() : editor.insert(text));
+  $("palette").appendChild(b);
 }
 
 // ---------- 마을 캔버스 ----------

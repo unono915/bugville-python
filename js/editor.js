@@ -1,6 +1,7 @@
 // 가벼운 코드 편집기: 투명 textarea 위에 문법 색 pre를 겹친다. 자동 들여쓰기·Tab 4칸·줄 강조.
 const KW = /\b(if|elif|else|for|while|in|not|and|or|def|return|break|continue|pass|True|False|None)\b/g;
 const FN = /\b(print|input|int|str|float|len|range|list|dict|sum|max|min|abs|round|sorted)\b(?=\()/g;
+const NL = String.fromCharCode(10);
 function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function highlightLine(line) {
   // 문자열·주석을 먼저 떼어 내고 나머지에 키워드 색을 입힌다
@@ -42,22 +43,29 @@ export class Editor {
     if (!document.execCommand("insertText", false, text)) this.ta.setRangeText(text, this.ta.selectionStart, this.ta.selectionEnd, "end");
     this.render(true);
   }
-  key(e) {
+  // 줄바꿈: 현재 줄의 들여쓰기를 잇고, 콜론(:)으로 끝나면 4칸 더
+  newline() {
     const ta = this.ta;
-    if (e.key === "Tab") {
-      e.preventDefault();
-      if (e.shiftKey) {
-        const start = ta.value.lastIndexOf("\n", ta.selectionStart - 1) + 1;
-        const n = ta.value.slice(start, start + 4).match(/^ */)[0].length;
-        if (n) { ta.setSelectionRange(start, start + n); document.execCommand("delete"); this.render(true); }
-      } else this.insert("    ");
-    } else if (e.key === "Enter" && !e.isComposing) {
-      e.preventDefault();
-      const start = ta.value.lastIndexOf("\n", ta.selectionStart - 1) + 1;
-      const line = ta.value.slice(start, ta.selectionStart);
-      let indent = line.match(/^ */)[0];
-      if (/:\s*(#.*)?$/.test(line)) indent += "    ";
-      this.insert("\n" + indent);
-    }
+    const start = ta.value.lastIndexOf(NL, ta.selectionStart - 1) + 1;
+    const line = ta.value.slice(start, ta.selectionStart);
+    let indent = line.match(/^ */)[0];
+    if (/:\s*(#.*)?$/.test(line)) indent += "    ";
+    this.insert(NL + indent);
+  }
+  // 내어쓰기: 현재 줄 앞의 공백을 최대 4칸 지운다
+  dedent() {
+    const ta = this.ta; ta.focus();
+    const caret = ta.selectionStart;
+    const start = ta.value.lastIndexOf(NL, caret - 1) + 1;
+    const n = ta.value.slice(start, start + 4).match(/^ */)[0].length;
+    if (!n) return;
+    ta.setSelectionRange(start, start + n);
+    if (!document.execCommand("delete")) ta.setRangeText("", start, start + n, "start");
+    ta.setSelectionRange(Math.max(start, caret - n), Math.max(start, caret - n));
+    this.render(true);
+  }
+  key(e) {
+    if (e.key === "Tab") { e.preventDefault(); if (e.shiftKey) this.dedent(); else this.insert("    "); }
+    else if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); this.newline(); }
   }
 }
