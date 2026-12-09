@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버그빌 수리공 — 선생님 확인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="css/game.css">
+<style>
+  html,body{overflow:auto;height:auto}
+  .wrap{max-width:860px;margin:16px auto;padding:0 12px}
+  .card{width:100%;text-align:left}
+  textarea{width:100%;min-height:160px;border:3px solid var(--ink);background:var(--paper);font-family:"GalmuriMono11",monospace;font-size:14px;padding:8px}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;background:var(--paper)}
+  th,td{border:2px solid var(--ink);padding:5px 6px;text-align:left}
+  th{background:var(--surface)}
+  .good{color:var(--success);font-weight:bold}.bad{color:var(--danger);font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+  <div class="big" style="font-size:30px">선생님 확인 화면</div>
+  <p class="small">학생이 제출한 <b>닉네임과 완료 코드</b>를 한 줄에 하나씩 붙여 넣으세요. 형식: <code>닉네임, BV-1234-...</code> (닉네임 없이 했다면 코드만).
+  이 화면은 아무것도 서버로 보내지 않습니다. 완료 코드는 가벼운 과제 확인용이라 마음먹고 위조하는 것까지 막지는 못합니다.</p>
+  <textarea id="inp" spellcheck="false" placeholder="토리, BV-4242-10E7668-1MMS"></textarea>
+  <div class="actions" style="margin-top:8px"><button class="btn run" id="go">확인</button></div>
+  <div id="out"></div>
+</div></div>
+<script type="module">
+import { readCode } from "./js/code.js";
+const CH = ["변수·자료형", "입출력", "조건문", "for", "while", "리스트", "딕셔너리", "문자열", "함수"];
+const LV = { easy: "쉬움", normal: "보통", hard: "어려움" };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+document.getElementById("go").onclick = () => {
+  const rows = document.getElementById("inp").value.split("\n").map((l) => l.trim()).filter(Boolean);
+  let html = "<table><tr><th>닉네임</th><th>확인</th><th>해결</th><th>난이도</th><th>범위</th><th>시드</th><th>실행</th></tr>";
+  for (const line of rows) {
+    const i = line.lastIndexOf(",");
+    const nick = i >= 0 ? line.slice(0, i).trim() : "";
+    const code = i >= 0 ? line.slice(i + 1).trim() : line;
+    const r = readCode(code, nick);
+    if (!r) { html += `<tr><td>${esc(nick)}</td><td class="bad" colspan="6">코드 형식이 아니에요: ${esc(code)}</td></tr>`; continue; }
+    html += `<tr><td>${esc(nick)}</td><td class="${r.ok ? "good" : "bad"}">${r.ok ? "✓ 일치" : "✗ 닉네임·코드 불일치"}</td><td>${r.solved}/${r.total}</td><td>${LV[r.level]}</td><td>${r.chapters.map((c) => CH[c - 1]).join(", ")}</td><td>${r.seed}</td><td>${r.runs >= 35 ? "35+" : r.runs}</td></tr>`;
+  }
+  document.getElementById("out").innerHTML = html + "</table>";
+};
+</script>
+</body>
+</html>

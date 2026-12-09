@@ -102,6 +102,11 @@ async function playDay(level, seed, viewport, shotName) {
   const code = await page.textContent("#rCode");
   check(notes > 0 && /^BV-\d{4}-/.test(code), `${level}: 결과 화면 수리 노트 ${notes}장, 완료 코드 ${code}`);
   if (shotName) await page.screenshot({ path: join(SHOTS, shotName + "-result.png") });
+  await page.goto(ORIGIN + "teacher.html");
+  await page.fill("#inp", ["토리, BV-0000-1000000-XXXX", code].join(String.fromCharCode(10)));
+  await page.click("#go");
+  const cells = await page.locator("#out td:nth-child(2)").allTextContents();
+  check(cells.length === 2 && cells[0].includes("✗") && cells[1].includes("✓"), `${level}: 선생님 화면이 진짜 코드는 ✓, 엉터리는 ✗`);
   check(errors.length === 0, `${level}: 콘솔 오류 없음 ` + errors.slice(0, 3).join(" | "));
   await ctx.close();
   return st;

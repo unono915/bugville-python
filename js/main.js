@@ -3,6 +3,7 @@ import { STR } from "./strings.js";
 import { drawTown, hitTest, BUILDING_SPOTS } from "./town.js";
 import { Editor } from "./editor.js";
 import { PyRunner } from "./runner.js";
+import { makeCode } from "./code.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -440,13 +441,8 @@ function renderNotes() {
   }
   $("rNotesLabel").hidden = !seen.size;
 }
-// 완료 코드: 시드·난이도·챕터·해결 수·일감 수·실행 횟수 + 닉네임을 넣은 체크섬 (가벼운 과제 확인용)
 function completionCode(d, n) {
-  const mask = day.chapters.reduce((a, c) => a | (1 << (c - 1)), 0);
-  const b36 = (x) => x.toString(36).toUpperCase();
-  const body = `${day.seed}${LEVELS.indexOf(day.level)}${b36(mask).padStart(3, "0")}${b36(d)}${b36(n)}${b36(Math.min(day.runs, 35))}`;
-  let h = 2166136261; for (const ch of body + "|" + (S.nick || "") + "|bugville") { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
-  return `BV-${body.slice(0, 4)}-${body.slice(4)}-${b36(h).slice(0, 4)}`;
+  return makeCode({ seed: day.seed, level: day.level, chapters: day.chapters, solved: d, total: n, runs: day.runs, nick: S.nick });
 }
 $("sameBtn").onclick = () => startDay();
 $("againBtn").onclick = () => { S.seed = randSeed(); S.seedTyped = false; $("resultScreen").classList.remove("on"); renderTitle(); $("titleScreen").classList.add("on"); };
