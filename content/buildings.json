@@ -92,13 +92,13 @@
      "find": "count = int(input())",
      "replace": "count = input()",
      "symptom": {
-      "ko": "빵 2개 샀는데 영수증이 끝없이 길어요!",
-      "en": "My receipt for 2 loaves never ends!"
+      "ko": "빵 2개를 계산하자 계산대가 오류를 내며 멈췄어요!",
+      "en": "The till crashed with an error when ringing up 2 loaves!"
      },
      "hints": [
       {
-       "ko": "영수증에 2가 수천 번 찍혀 있어요. input()이 돌려주는 값은 어떤 자료형일까요?",
-       "en": "The receipt prints 2 thousands of times. What type does input() return?"
+       "ko": "오류는 boxes = count // 4 줄에서 났어요. count 안에 든 값은 숫자일까요, 글자일까요?",
+       "en": "The error is on boxes = count // 4. Is the value in count a number or text?"
       },
       {
        "ko": "문자열 \"2\"에 3000을 곱하면 \"2\"가 3000번 반복돼요. int()로 정수로 바꿔 보세요.",
@@ -331,6 +331,18 @@
        "expect": "28000\n2 1"
       },
       {
+       "who": "도도",
+       "whoEn": "Dodo",
+       "label": {
+        "ko": "빵 7개",
+        "en": "7 loaves"
+       },
+       "input": [
+        "7"
+       ],
+       "expect": "21500\n1 3"
+      },
+      {
        "who": "나리",
        "whoEn": "Nari",
        "label": {
@@ -352,6 +364,10 @@
       {
        "note": "boxes를 만들기 전에 계산",
        "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price + boxes * 500\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n"
+      },
+      {
+       "note": "상자 수를 반올림으로 계산",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\ntotal = total + round(count / 4) * 500\nprint(total)\nprint(boxes, left)\n"
       }
      ],
      "hints": [
@@ -881,7 +897,7 @@
       "en": "Destination"
      },
      "brief": {
-      "ko": "우체국장: \"무게 다음에 받는 곳도 물어보고, 둘째 줄에 '→ 받는 곳'을 출력해 주세요.\"",
+      "ko": "우체국장: \"무게 다음에 받는 곳도 물어보고, 둘째 줄에 '→ 받는 곳'을 출력해 주세요.\" (화살표 →는 코드 주석에서 복사해 쓰세요)",
       "en": "Postmaster: \"After the weight, ask where it goes and print '→ place' on a second line.\""
      },
      "starter": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\n# 의뢰: 무게 다음에 받는 곳을 입력받아, 둘째 줄에 → 받는 곳 을 출력해 주세요\n",
@@ -2408,8 +2424,8 @@
      },
      "hints": [
       {
-       "ko": "count = count + 1 줄은 반복 안에 있나요?",
-       "en": "Is the count = count + 1 line inside the loop?"
+       "ko": "반복이 한 번 돌 때마다 count가 바뀌나요? 반복에 속한 줄은 어디까지일까요?",
+       "en": "Does count change on every pass? Which lines belong to the loop?"
       },
       {
        "ko": "반복할 줄은 while 아래로 들여 써야 해요.",
@@ -2544,6 +2560,18 @@
        "expect": "DONG\nDONG\nrang 2"
       },
       {
+       "who": "9시",
+       "whoEn": "9:00",
+       "label": {
+        "ko": "아침 9시",
+        "en": "9:00 a.m."
+       },
+       "input": [
+        "9"
+       ],
+       "expect": "DONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nrang 9"
+      },
+      {
        "who": "22시",
        "whoEn": "22:00",
        "label": {
@@ -2555,16 +2583,33 @@
        ],
        "expect": "DONG\nDONG\nDONG\nrang 3",
        "hidden": true
+      },
+      {
+       "who": "11시",
+       "whoEn": "11:00",
+       "label": {
+        "ko": "오전 11시",
+        "en": "11:00 a.m."
+       },
+       "input": [
+        "11"
+       ],
+       "expect": "DONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nrang 11",
+       "hidden": true
       }
      ],
      "partials": [
       {
-       "note": "12시간제로 바꾼 뒤에 밤인지 검사 → 절대 참이 안 됨",
+       "note": "12시간제로 바꾼 뒤에 밤인지 검사 → 21 이상은 절대 참이 안 됨",
        "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    if hour >= 21 and count == 3:\n        break\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
       },
       {
        "note": "밤 조건 없이 3번에서 멈춤",
        "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    if count == 3:\n        break\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
+      },
+      {
+       "note": "12시간제로 바꾼 뒤 9 이상으로 검사 → 오전 9~11시도 멈춤",
+       "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    if hour >= 9 and count == 3:\n        break\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
       }
      ],
      "hints": [
@@ -3022,7 +3067,7 @@
       "ko": "기사님: \"priority(노약자 주민)를 줄 맨 앞에 세우고, 마지막 줄에 남은 사람 수를 'left N'으로 알려 주세요.\"",
       "en": "Driver: \"Put priority at the very front, and print 'left N' with how many are still waiting.\""
      },
-     "starter": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\n# 의뢰: priority를 줄 맨 앞에 세우고, 끝에 left 남은 사람 수 를 출력해 주세요\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "starter": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\n# priority(먼저 타야 할 주민)도 게시판에서 받아 온다 (input 아님)\n# 의뢰: priority를 줄 맨 앞에 세우고, 끝에 left 남은 사람 수 를 출력해 주세요\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
      "solution": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nline.insert(0, priority)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\nprint(\"left\", len(waiting))\n",
      "scenarios": [
       {
@@ -3106,6 +3151,27 @@
         "late": "가가",
         "priority": "해님"
        }
+      },
+      {
+       "who": "기사님",
+       "whoEn": "Driver",
+       "label": {
+        "ko": "빈자리 6",
+        "en": "6 seats"
+       },
+       "input": [
+        "6"
+       ],
+       "expect": "bus: ['해님', '도도', '루루', '가가']\nwait: []\nleft 0",
+       "hidden": true,
+       "vars": {
+        "line": [
+         "도도",
+         "루루"
+        ],
+        "late": "가가",
+        "priority": "해님"
+       }
       }
      ],
      "partials": [
@@ -3116,6 +3182,10 @@
       {
        "note": "남은 사람 대신 전체 줄 수",
        "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nline.insert(0, priority)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\nprint(\"left\", len(line))\n"
+      },
+      {
+       "note": "줄 길이 - 빈자리 → 자리가 남으면 음수",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nline.insert(0, priority)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\nprint(\"left\", len(line) - seats)\n"
       }
      ],
      "hints": [
@@ -3397,6 +3467,27 @@
        "우유": 5
       }
      }
+    },
+    {
+     "who": "차차",
+     "whoEn": "Chacha",
+     "label": {
+      "ko": "사과 3개",
+      "en": "3 apples"
+     },
+     "input": [
+      "사과",
+      "3"
+     ],
+     "expect": "sold 사과 3\n{'사과': 0, '빵': 0, '우유': 5}",
+     "hidden": true,
+     "vars": {
+      "stock": {
+       "사과": 3,
+       "빵": 0,
+       "우유": 5
+      }
+     }
     }
    ],
    "bugs": [
@@ -3534,6 +3625,10 @@
       {
        "note": "원하는 개수에 1을 더해 비교",
        "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have > want + 1:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n"
+      },
+      {
+       "note": "보이는 우유 5개만 따로 처리",
+       "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have > want or have == 5:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n"
       }
      ],
      "lines": [
@@ -3901,8 +3996,8 @@
      "find": "text = text.upper()",
      "replace": "text.upper()",
      "symptom": {
-      "ko": "간판이 전부 소문자로 나왔어요.",
-      "en": "The signs came out all lowercase."
+      "ko": "간판 글자가 대문자로 바뀌지 않았어요.",
+      "en": "The sign letters never turned uppercase."
      },
      "hints": [
       {
@@ -4107,6 +4202,19 @@
        ],
        "expect": "ABCDEFG~\n8",
        "hidden": true
+      },
+      {
+       "who": "꽃집",
+       "whoEn": "Florist",
+       "label": {
+        "ko": "'  abcdefgh  '",
+        "en": "'  abcdefgh  '"
+       },
+       "input": [
+        "  abcdefgh  "
+       ],
+       "expect": "ABCDEFGH\n8",
+       "hidden": true
       }
      ],
      "partials": [
@@ -4117,6 +4225,10 @@
       {
        "note": ">= 8 → 딱 8칸도 줄여 버림",
        "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\nif len(text) >= 8:\n    text = text[:7] + \"~\"\nprint(text)\nprint(len(text))\n"
+      },
+      {
+       "note": "strip 전에 길이를 잘라 버림",
+       "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\nif len(text) > 8:\n    text = text[:7] + \"~\"\ntext = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n"
       }
      ],
      "hints": [
