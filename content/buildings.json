@@ -1,59 +1,4784 @@
 {
-  "version": 1,
-  "buildings": [
+ "version": 2,
+ "buildings": [
+  {
+   "id": "bakery",
+   "chapter": 1,
+   "spot": "bakery",
+   "icon": "🍞",
+   "name": {
+    "ko": "빵집",
+    "en": "Bakery"
+   },
+   "chapterName": {
+    "ko": "변수·자료형·연산자",
+    "en": "Variables & operators"
+   },
+   "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+   "ambient": [
     {
-      "id": "bakery",
-      "chapter": 1,
-      "name": { "ko": "빵집", "en": "Bakery" },
-      "chapterName": { "ko": "변수·자료형", "en": "Variables" },
-      "code": "# 빵집 계산대\nprice = 3000\ncount = int(input())\ntotal = count * price\nprint(total)\n",
-      "scenarios": [
-        { "who": "토리", "whoEn": "Tori", "label": { "ko": "빵 2개", "en": "2 loaves" }, "input": ["2"], "expect": "6000" },
-        { "who": "모모", "whoEn": "Momo", "label": { "ko": "빵 5개", "en": "5 loaves" }, "input": ["5"], "expect": "15000" },
-        { "who": "하루", "whoEn": "Haru", "label": { "ko": "빵 0개", "en": "0 loaves" }, "input": ["0"], "expect": "0" }
-      ],
-      "bugs": [
-        { "id": "no-int", "find": "count = int(input())", "replace": "count = input()", "lines": [3],
-          "symptom": { "ko": "빵 2개 샀는데 영수증이 끝없이 길어요!", "en": "My receipt for 2 loaves never ends!" },
-          "hint": { "ko": "input()이 돌려주는 값은 글자(문자열)예요. 글자에 숫자를 곱하면 글자가 그만큼 반복돼요. int()로 바꿔 볼까요?", "en": "input() gives text (a string). Text times a number repeats the text. Try int()." } },
-        { "id": "plus", "find": "total = count * price", "replace": "total = count + price", "lines": [4],
-          "symptom": { "ko": "빵을 안 샀는데도 3000원을 내래요!", "en": "I bought nothing and still owe 3000!" },
-          "hint": { "ko": "개수와 가격으로 총액을 구하려면 어떤 연산자가 필요할까요? + 는 더하기, * 는 곱하기예요.", "en": "Which operator turns count and price into a total? + adds, * multiplies." } },
-        { "id": "str-price", "find": "price = 3000", "replace": "price = \"3000\"", "lines": [2],
-          "symptom": { "ko": "영수증에 3000이 줄줄이 찍혀 나와요!", "en": "The receipt prints 3000 over and over!" },
-          "hint": { "ko": "따옴표로 감싼 \"3000\"은 숫자가 아니라 글자예요. 가격은 계산할 수 있는 숫자여야 해요.", "en": "\"3000\" in quotes is text, not a number. A price must be a number you can calculate with." } },
-        { "id": "print-literal", "find": "print(total)", "replace": "print(\"total\")", "lines": [5],
-          "symptom": { "ko": "영수증에 금액 대신 'total'이라고만 써 있어요.", "en": "The receipt just says 'total'." },
-          "hint": { "ko": "따옴표 안의 total은 변수가 아니라 글자 그대로예요. 변수의 값을 출력하려면 따옴표를 빼요.", "en": "\"total\" in quotes is literal text, not the variable. Drop the quotes to print its value." } }
-      ]
+     "input": [
+      "2"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "토리",
+     "whoEn": "Tori",
+     "label": {
+      "ko": "빵 2개",
+      "en": "2 loaves"
+     },
+     "input": [
+      "2"
+     ],
+     "expect": "6000\n0 2"
     },
     {
-      "id": "lamp",
-      "chapter": 3,
-      "name": { "ko": "가로등 거리", "en": "Lamp street" },
-      "chapterName": { "ko": "조건문", "en": "if / else" },
-      "code": "# 가로등 스위치 (hour: 0~23시)\nhour = int(input())\nif hour >= 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
-      "scenarios": [
-        { "who": "정오", "whoEn": "Noon", "label": { "ko": "12시", "en": "12:00" }, "input": ["12"], "expect": "OFF" },
-        { "who": "해질녘", "whoEn": "Dusk", "label": { "ko": "18시", "en": "18:00" }, "input": ["18"], "expect": "ON" },
-        { "who": "한밤", "whoEn": "Night", "label": { "ko": "23시", "en": "23:00" }, "input": ["23"], "expect": "ON" },
-        { "who": "새벽", "whoEn": "Dawn", "label": { "ko": "5시", "en": "05:00" }, "input": ["5"], "expect": "ON" },
-        { "who": "아침", "whoEn": "Morning", "label": { "ko": "6시", "en": "06:00" }, "input": ["6"], "expect": "OFF" }
-      ],
-      "bugs": [
-        { "id": "and-or", "find": "if hour >= 18 or hour < 6:", "replace": "if hour >= 18 and hour < 6:", "lines": [3],
-          "symptom": { "ko": "밤새 가로등이 하나도 안 켜져요. 너무 어두워요!", "en": "The lamps never turn on at night!" },
-          "hint": { "ko": "18시 이상이면서 동시에 6시 미만인 시각이 있을까요? and는 둘 다 참, or는 하나만 참이어도 돼요.", "en": "Can an hour be both ≥18 and <6? and needs both; or needs just one." } },
-        { "id": "gt", "find": "hour >= 18", "replace": "hour > 18", "lines": [3],
-          "symptom": { "ko": "해 질 녘 6시에 거리가 깜깜해요.", "en": "It's pitch dark at 6 PM." },
-          "hint": { "ko": "18시 '부터' 켜져야 해요. > 와 >= 는 경계값 하나가 달라요.", "en": "Lamps go on *from* 18. > and >= differ at the boundary." } },
-        { "id": "le", "find": "hour < 6", "replace": "hour <= 6", "lines": [3],
-          "symptom": { "ko": "아침 6시인데 아직도 가로등이 켜져 있어요.", "en": "Lamps are still on at 6 AM." },
-          "hint": { "ko": "6시 '전'까지만 켜져야 해요. < 와 <= 를 비교해 보세요.", "en": "Lamps stay on only *before* 6. Compare < and <=." } },
-        { "id": "swap", "find": "    print(\"ON\")\nelse:\n    print(\"OFF\")", "replace": "    print(\"OFF\")\nelse:\n    print(\"ON\")", "lines": [4, 6],
-          "symptom": { "ko": "한낮에 가로등이 켜지고 밤엔 꺼져요!", "en": "Lamps glow at noon and go dark at night!" },
-          "hint": { "ko": "조건이 참일 때 실행되는 쪽은 if 아래, 거짓일 때는 else 아래예요.", "en": "The if block runs when the condition is true; else runs when it is false." } }
-      ]
+     "who": "모모",
+     "whoEn": "Momo",
+     "label": {
+      "ko": "빵 5개",
+      "en": "5 loaves"
+     },
+     "input": [
+      "5"
+     ],
+     "expect": "15000\n1 1"
+    },
+    {
+     "who": "보리",
+     "whoEn": "Bori",
+     "label": {
+      "ko": "빵 8개",
+      "en": "8 loaves"
+     },
+     "input": [
+      "8"
+     ],
+     "expect": "24000\n2 0"
+    },
+    {
+     "who": "하루",
+     "whoEn": "Haru",
+     "label": {
+      "ko": "빵 0개",
+      "en": "0 loaves"
+     },
+     "input": [
+      "0"
+     ],
+     "expect": "0\n0 0"
+    },
+    {
+     "who": "나리",
+     "whoEn": "Nari",
+     "label": {
+      "ko": "빵 7개",
+      "en": "7 loaves"
+     },
+     "input": [
+      "7"
+     ],
+     "expect": "21000\n1 3",
+     "hidden": true
     }
-  ]
+   ],
+   "bugs": [
+    {
+     "id": "no-int",
+     "mc": "input-is-str",
+     "find": "count = int(input())",
+     "replace": "count = input()",
+     "symptom": {
+      "ko": "빵 2개 샀는데 영수증이 끝없이 길어요!",
+      "en": "My receipt for 2 loaves never ends!"
+     },
+     "hints": [
+      {
+       "ko": "영수증에 2가 수천 번 찍혀 있어요. input()이 돌려주는 값은 어떤 자료형일까요?",
+       "en": "The receipt prints 2 thousands of times. What type does input() return?"
+      },
+      {
+       "ko": "문자열 \"2\"에 3000을 곱하면 \"2\"가 3000번 반복돼요. int()로 정수로 바꿔 보세요.",
+       "en": "\"2\" * 3000 repeats the text. Convert with int()."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "float로 바꿈 → 6000.0",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = float(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n"
+      },
+      {
+       "note": "총액 줄만 int로 감쌈 → 상자 계산은 여전히 글자",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = input()\ntotal = int(count) * price\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n"
+      }
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "id": "str-price",
+     "mc": "quoted-number",
+     "find": "price = 3000",
+     "replace": "price = \"3000\"",
+     "symptom": {
+      "ko": "영수증에 3000이 줄줄이 찍혀 나와요!",
+      "en": "The receipt prints 3000 over and over!"
+     },
+     "hints": [
+      {
+       "ko": "영수증에 300030003000…이 찍혀요. 가격 값은 숫자일까요, 글자일까요?",
+       "en": "It prints 300030003000…. Is the price a number or text?"
+      },
+      {
+       "ko": "\"3000\"처럼 따옴표로 감싸면 글자예요. 따옴표를 빼 보세요.",
+       "en": "Quotes make \"3000\" text. Remove them."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "실수로 바꿈 → 6000.0",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000.0\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n"
+      }
+     ],
+     "lines": [
+      2
+     ]
+    },
+    {
+     "id": "print-literal",
+     "mc": "quote-vs-variable",
+     "find": "print(total)",
+     "replace": "print(\"total\")",
+     "symptom": {
+      "ko": "영수증에 금액 대신 'total'이라고만 써 있어요.",
+      "en": "The receipt just says 'total'."
+     },
+     "hints": [
+      {
+       "ko": "영수증에 total이라는 글자가 그대로 찍혀요. 따옴표는 무슨 뜻일까요?",
+       "en": "It prints the word total. What do the quotes mean?"
+      },
+      {
+       "ko": "변수의 값을 출력하려면 print(total)처럼 따옴표 없이 써요.",
+       "en": "To print a variable's value, write print(total) without quotes."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "첫 손님 금액을 직접 적음",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(6000)\nprint(boxes, left)\n"
+      }
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "id": "slash",
+     "mc": "int-division",
+     "find": "boxes = count // 4",
+     "replace": "boxes = count / 4",
+     "symptom": {
+      "ko": "상자가 0.5개 나왔대요. 반쪽짜리 상자라니!",
+      "en": "Half a box? That's not a thing!"
+     },
+     "hints": [
+      {
+       "ko": "상자 수에 소수점이 생겼어요. / 와 // 는 무엇이 다를까요?",
+       "en": "The box count has a decimal point. How do / and // differ?"
+      },
+      {
+       "ko": "몫만 필요할 때는 // 를 써요. 7 // 4 는 1이에요.",
+       "en": "Use // for the whole quotient: 7 // 4 is 1."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "round로 반올림 → 7개일 때 2상자",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = round(count / 4)\nleft = count % 4\nprint(total)\nprint(boxes, left)\n"
+      }
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "id": "mod",
+     "mc": "mod-meaning",
+     "find": "left = count % 4",
+     "replace": "left = count // 4",
+     "symptom": {
+      "ko": "상자에 못 담은 빵 개수가 엉터리예요.",
+      "en": "The leftover loaf count is nonsense."
+     },
+     "hints": [
+      {
+       "ko": "남은 빵은 '4로 나눈 나머지'예요. 어떤 연산자가 나머지를 구할까요?",
+       "en": "Leftovers are the remainder after dividing by 4. Which operator gives that?"
+      },
+      {
+       "ko": "% 는 나머지, // 는 몫이에요.",
+       "en": "% gives the remainder; // gives the quotient."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "개수에서 상자 수를 뺌",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count - boxes\nprint(total)\nprint(boxes, left)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "id": "order",
+     "mc": "assign-is-snapshot",
+     "find": "count = int(input())\ntotal = count * price",
+     "replace": "count = 0\ntotal = count * price\ncount = int(input())",
+     "symptom": {
+      "ko": "빵을 잔뜩 샀는데 0원이래요. 공짜인가요?",
+      "en": "I bought lots of bread and it says 0. Free?"
+     },
+     "hints": [
+      {
+       "ko": "total을 계산하는 순간 count에는 어떤 값이 들어 있을까요?",
+       "en": "What is count at the moment total is calculated?"
+      },
+      {
+       "ko": "코드는 위에서 아래로 실행돼요. 손님의 개수를 먼저 읽고, 그 다음에 total을 계산해야 해요.",
+       "en": "Code runs top to bottom. Read the count first, then calculate total."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "처음 값을 1로 바꿈",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 1\ntotal = count * price\ncount = int(input())\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n"
+      }
+     ],
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "box-fee",
+     "mc": "extend-formula",
+     "title": {
+      "ko": "상자 포장비",
+      "en": "Box fee"
+     },
+     "brief": {
+      "ko": "빵집 주인: \"상자 하나마다 포장비 500원을 총액에 더해 주세요!\"",
+      "en": "Baker: \"Add a 500 fee for every box to the total!\""
+     },
+     "starter": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\n# 의뢰: 상자 하나마다 포장비 500원을 총액(total)에 더해 주세요\nprint(total)\nprint(boxes, left)\n",
+     "solution": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\ntotal = total + boxes * 500\nprint(total)\nprint(boxes, left)\n",
+     "scenarios": [
+      {
+       "who": "토리",
+       "whoEn": "Tori",
+       "label": {
+        "ko": "빵 2개",
+        "en": "2 loaves"
+       },
+       "input": [
+        "2"
+       ],
+       "expect": "6000\n0 2"
+      },
+      {
+       "who": "모모",
+       "whoEn": "Momo",
+       "label": {
+        "ko": "빵 5개",
+        "en": "5 loaves"
+       },
+       "input": [
+        "5"
+       ],
+       "expect": "15500\n1 1"
+      },
+      {
+       "who": "보리",
+       "whoEn": "Bori",
+       "label": {
+        "ko": "빵 8개",
+        "en": "8 loaves"
+       },
+       "input": [
+        "8"
+       ],
+       "expect": "25000\n2 0"
+      },
+      {
+       "who": "차차",
+       "whoEn": "Chacha",
+       "label": {
+        "ko": "빵 9개",
+        "en": "9 loaves"
+       },
+       "input": [
+        "9"
+       ],
+       "expect": "28000\n2 1"
+      },
+      {
+       "who": "나리",
+       "whoEn": "Nari",
+       "label": {
+        "ko": "빵 12개",
+        "en": "12 loaves"
+       },
+       "input": [
+        "12"
+       ],
+       "expect": "37500\n3 0",
+       "hidden": true
+      }
+     ],
+     "partials": [
+      {
+       "note": "포장비를 한 번만 더함",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\ntotal = total + 500\nprint(total)\nprint(boxes, left)\n"
+      },
+      {
+       "note": "boxes를 만들기 전에 계산",
+       "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price + boxes * 500\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "상자가 몇 개인지 알려 주는 변수는 무엇일까요?",
+       "en": "Which variable knows how many boxes there are?"
+      },
+      {
+       "ko": "boxes가 만들어진 다음 줄에 total = total + boxes * 500 처럼 더해요.",
+       "en": "After boxes exists, add total = total + boxes * 500."
+      }
+     ],
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "no-int",
+     "b": "str-price",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = input()\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "a": "no-int",
+     "b": "print-literal",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = input()\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      7
+     ]
+    },
+    {
+     "a": "no-int",
+     "b": "slash",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = input()\ntotal = count * price\nboxes = count / 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "no-int",
+     "b": "mod",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = input()\ntotal = count * price\nboxes = count // 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "str-price",
+     "b": "no-int",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = input()\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "a": "str-price",
+     "b": "print-literal",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      7
+     ]
+    },
+    {
+     "a": "str-price",
+     "b": "slash",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = int(input())\ntotal = count * price\nboxes = count / 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      5
+     ]
+    },
+    {
+     "a": "str-price",
+     "b": "mod",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      6
+     ]
+    },
+    {
+     "a": "str-price",
+     "b": "order",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "a": "print-literal",
+     "b": "no-int",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = input()\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      7
+     ]
+    },
+    {
+     "a": "print-literal",
+     "b": "str-price",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      7
+     ]
+    },
+    {
+     "a": "print-literal",
+     "b": "slash",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count / 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "print-literal",
+     "b": "mod",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count // 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "print-literal",
+     "b": "order",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count // 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      4,
+      5,
+      8
+     ]
+    },
+    {
+     "a": "slash",
+     "b": "no-int",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = input()\ntotal = count * price\nboxes = count / 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "slash",
+     "b": "str-price",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = int(input())\ntotal = count * price\nboxes = count / 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      5
+     ]
+    },
+    {
+     "a": "slash",
+     "b": "print-literal",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count / 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "slash",
+     "b": "mod",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count / 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "a": "slash",
+     "b": "order",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count / 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "mod",
+     "b": "no-int",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = input()\ntotal = count * price\nboxes = count // 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "mod",
+     "b": "str-price",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      6
+     ]
+    },
+    {
+     "a": "mod",
+     "b": "print-literal",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count // 4\nleft = count // 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "mod",
+     "b": "slash",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = int(input())\ntotal = count * price\nboxes = count / 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "a": "mod",
+     "b": "order",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count // 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "a": "order",
+     "b": "no-int",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 0\ntotal = count * price\ncount = input()\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "order",
+     "b": "str-price",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = \"3000\"\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count // 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "a": "order",
+     "b": "print-literal",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count // 4\nleft = count % 4\nprint(\"total\")\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      4,
+      5,
+      8
+     ]
+    },
+    {
+     "a": "order",
+     "b": "slash",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count / 4\nleft = count % 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "order",
+     "b": "mod",
+     "code": "# 빵집 계산대: 빵값과 상자 포장을 계산한다 (한 상자에 빵 4개)\nprice = 3000\ncount = 0\ntotal = count * price\ncount = int(input())\nboxes = count // 4\nleft = count // 4\nprint(total)\nprint(boxes, left)\n",
+     "lines": [
+      3,
+      4,
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "chapter": 2,
+   "spot": "post",
+   "icon": "📮",
+   "name": {
+    "ko": "우체국",
+    "en": "Post office"
+   },
+   "chapterName": {
+    "ko": "입출력·형변환",
+    "en": "Input/output"
+   },
+   "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\n",
+   "ambient": [
+    {
+     "input": [
+      "토리",
+      "2.5"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "토리",
+     "whoEn": "Tori",
+     "label": {
+      "ko": "토리 · 2.5kg",
+      "en": "Tori · 2.5kg"
+     },
+     "input": [
+      "토리",
+      "2.5"
+     ],
+     "expect": "토리님, 요금은 3250원입니다."
+    },
+    {
+     "who": "모모",
+     "whoEn": "Momo",
+     "label": {
+      "ko": "모모 · 1kg",
+      "en": "Momo · 1kg"
+     },
+     "input": [
+      "모모",
+      "1"
+     ],
+     "expect": "모모님, 요금은 2500원입니다."
+    },
+    {
+     "who": "하루",
+     "whoEn": "Haru",
+     "label": {
+      "ko": "하루 · 0.4kg",
+      "en": "Haru · 0.4kg"
+     },
+     "input": [
+      "하루",
+      "0.4"
+     ],
+     "expect": "하루님, 요금은 2200원입니다."
+    },
+    {
+     "who": "나리",
+     "whoEn": "Nari",
+     "label": {
+      "ko": "나리 · 10kg",
+      "en": "Nari · 10kg"
+     },
+     "input": [
+      "나리",
+      "10"
+     ],
+     "expect": "나리님, 요금은 7000원입니다.",
+     "hidden": true
+    }
+   ],
+   "bugs": [
+    {
+     "id": "no-f",
+     "mc": "fstring-prefix",
+     "find": "print(f\"{name}",
+     "replace": "print(\"{name}",
+     "symptom": {
+      "ko": "안내문에 {name}, {fee}가 그대로 찍혀 나와요.",
+      "en": "The notice literally says {name} and {fee}."
+     },
+     "hints": [
+      {
+       "ko": "중괄호 자리에 값이 들어가지 않았어요. 이런 문자열에는 앞에 무엇이 필요했죠?",
+       "en": "The braces weren't filled in. What does this kind of string need in front?"
+      },
+      {
+       "ko": "f\"…{name}…\"처럼 따옴표 앞에 f를 붙여요.",
+       "en": "Put f before the quotes: f\"…{name}…\"."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "f를 닫는 따옴표 뒤에 붙임",
+       "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nfee = 2000 + int(weight * 500)\nprint(\"{name}님, 요금은 {fee}원입니다.\"f)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "id": "concat",
+     "mc": "str-num-concat",
+     "find": "print(f\"{name}님, 요금은 {fee}원입니다.\")",
+     "replace": "print(name + \"님, 요금은 \" + fee + \"원입니다.\")",
+     "symptom": {
+      "ko": "안내 기계가 멈춰 버렸어요. 오류가 났대요!",
+      "en": "The notice machine crashed with an error!"
+     },
+     "hints": [
+      {
+       "ko": "오류 메시지를 읽어 보세요. 글자에 무엇을 더하려 했나요?",
+       "en": "Read the error. What did you try to add to text?"
+      },
+      {
+       "ko": "fee는 숫자예요. str(fee)로 바꾸거나 f-문자열을 써요.",
+       "en": "fee is a number. Use str(fee) or an f-string."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "str()을 썼지만 빈칸이 하나 더 들어감",
+       "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nfee = 2000 + int(weight * 500)\nprint(name + \"님, 요금은 \" + str(fee) + \" \" + \"원입니다.\")\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "id": "comma",
+     "mc": "print-sep",
+     "find": "print(f\"{name}님, 요금은 {fee}원입니다.\")",
+     "replace": "print(name, \"님, 요금은\", fee, \"원입니다.\")",
+     "symptom": {
+      "ko": "'토리 님'처럼 이상한 곳에 빈칸이 생겨요.",
+      "en": "There are odd spaces, like 'Tori 님'."
+     },
+     "hints": [
+      {
+       "ko": "print에 쉼표로 여러 값을 주면 사이에 무엇이 들어갈까요?",
+       "en": "What does print put between comma-separated values?"
+      },
+      {
+       "ko": "쉼표는 빈칸을 넣어요. f-문자열로 한 덩어리로 만들어요.",
+       "en": "Commas add spaces. Build one f-string instead."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "sep=\"\"로 빈칸을 모두 없앰",
+       "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nfee = 2000 + int(weight * 500)\nprint(name, \"님, 요금은\", fee, \"원입니다.\", sep=\"\")\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "id": "int-weight",
+     "mc": "int-vs-float",
+     "find": "weight = float(input())",
+     "replace": "weight = int(input())",
+     "symptom": {
+      "ko": "2.5kg 소포를 올리자 저울이 고장 났어요!",
+      "en": "The scale broke on a 2.5kg parcel!"
+     },
+     "hints": [
+      {
+       "ko": "1kg 소포는 되는데 2.5kg은 안 돼요. 소수점이 있는 글자를 int()가 바꿀 수 있을까요?",
+       "en": "1kg works but 2.5kg doesn't. Can int() read decimal text?"
+      },
+      {
+       "ko": "소수점이 있는 값은 float()로 바꿔요.",
+       "en": "Use float() for decimal values."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "float로 읽은 뒤 다시 int로 잘라 버림",
+       "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = int(float(input()))\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\n"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "id": "order",
+     "mc": "input-order",
+     "find": "name = input()\nweight = float(input())",
+     "replace": "weight = float(input())\nname = input()",
+     "symptom": {
+      "ko": "손님이 이름부터 말했는데, 저울이 이름을 무게로 읽으려다 고장 났어요.",
+      "en": "The customer said their name first, and the scale tried to weigh it."
+     },
+     "hints": [
+      {
+       "ko": "주민은 이름을 먼저, 무게를 나중에 말해요. 첫 input()은 무엇을 읽나요?",
+       "en": "Villagers say the name first. What does the first input() read?"
+      },
+      {
+       "ko": "input() 줄의 순서를 들어오는 순서와 맞춰요.",
+       "en": "Order the input() lines the way values arrive."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "float만 지움",
+       "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = input()\nname = input()\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\n"
+      }
+     ],
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "address",
+     "mc": "extend-input",
+     "title": {
+      "ko": "받는 곳 적기",
+      "en": "Destination"
+     },
+     "brief": {
+      "ko": "우체국장: \"무게 다음에 받는 곳도 물어보고, 둘째 줄에 '→ 받는 곳'을 출력해 주세요.\"",
+      "en": "Postmaster: \"After the weight, ask where it goes and print '→ place' on a second line.\""
+     },
+     "starter": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\n# 의뢰: 무게 다음에 받는 곳을 입력받아, 둘째 줄에 → 받는 곳 을 출력해 주세요\n",
+     "solution": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nplace = input()\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\nprint(f\"→ {place}\")\n",
+     "scenarios": [
+      {
+       "who": "토리",
+       "whoEn": "Tori",
+       "label": {
+        "ko": "토리 · 2.5kg · 숲마을",
+        "en": "Tori · 2.5kg · Forest"
+       },
+       "input": [
+        "토리",
+        "2.5",
+        "숲마을"
+       ],
+       "expect": "토리님, 요금은 3250원입니다.\n→ 숲마을"
+      },
+      {
+       "who": "모모",
+       "whoEn": "Momo",
+       "label": {
+        "ko": "모모 · 1kg · 바닷가",
+        "en": "Momo · 1kg · Seaside"
+       },
+       "input": [
+        "모모",
+        "1",
+        "바닷가"
+       ],
+       "expect": "모모님, 요금은 2500원입니다.\n→ 바닷가"
+      },
+      {
+       "who": "나리",
+       "whoEn": "Nari",
+       "label": {
+        "ko": "나리 · 4kg · 언덕",
+        "en": "Nari · 4kg · Hill"
+       },
+       "input": [
+        "나리",
+        "4",
+        "언덕"
+       ],
+       "expect": "나리님, 요금은 4000원입니다.\n→ 언덕",
+       "hidden": true
+      }
+     ],
+     "partials": [
+      {
+       "note": "받는 곳을 이름보다 먼저 읽음",
+       "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nplace = input()\nname = input()\nweight = float(input())\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\nprint(f\"→ {place}\")\n"
+      },
+      {
+       "note": "f를 빠뜨림",
+       "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = float(input())\nplace = input()\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\nprint(\"→ {place}\")\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "받는 곳은 세 번째로 들어오는 값이에요.",
+       "en": "The place is the third value to arrive."
+      },
+      {
+       "ko": "weight 다음 줄에 place = input()을 두고, 마지막에 print(f\"→ {place}\")를 써요.",
+       "en": "Read place = input() after weight, then print(f\"→ {place}\")."
+      }
+     ],
+     "lines": [
+      5,
+      8
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "no-f",
+     "b": "int-weight",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = int(input())\nfee = 2000 + int(weight * 500)\nprint(\"{name}님, 요금은 {fee}원입니다.\")\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "no-f",
+     "b": "order",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = float(input())\nname = input()\nfee = 2000 + int(weight * 500)\nprint(\"{name}님, 요금은 {fee}원입니다.\")\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "concat",
+     "b": "int-weight",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = int(input())\nfee = 2000 + int(weight * 500)\nprint(name + \"님, 요금은 \" + fee + \"원입니다.\")\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "concat",
+     "b": "order",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = float(input())\nname = input()\nfee = 2000 + int(weight * 500)\nprint(name + \"님, 요금은 \" + fee + \"원입니다.\")\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "comma",
+     "b": "int-weight",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = int(input())\nfee = 2000 + int(weight * 500)\nprint(name, \"님, 요금은\", fee, \"원입니다.\")\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "comma",
+     "b": "order",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = float(input())\nname = input()\nfee = 2000 + int(weight * 500)\nprint(name, \"님, 요금은\", fee, \"원입니다.\")\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "int-weight",
+     "b": "no-f",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = int(input())\nfee = 2000 + int(weight * 500)\nprint(\"{name}님, 요금은 {fee}원입니다.\")\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "int-weight",
+     "b": "concat",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = int(input())\nfee = 2000 + int(weight * 500)\nprint(name + \"님, 요금은 \" + fee + \"원입니다.\")\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "int-weight",
+     "b": "comma",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nname = input()\nweight = int(input())\nfee = 2000 + int(weight * 500)\nprint(name, \"님, 요금은\", fee, \"원입니다.\")\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "order",
+     "b": "no-f",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = float(input())\nname = input()\nfee = 2000 + int(weight * 500)\nprint(\"{name}님, 요금은 {fee}원입니다.\")\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "order",
+     "b": "concat",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = float(input())\nname = input()\nfee = 2000 + int(weight * 500)\nprint(name + \"님, 요금은 \" + fee + \"원입니다.\")\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "order",
+     "b": "comma",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = float(input())\nname = input()\nfee = 2000 + int(weight * 500)\nprint(name, \"님, 요금은\", fee, \"원입니다.\")\n",
+     "lines": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "order",
+     "b": "int-weight",
+     "code": "# 우체국 소포 접수: 이름과 무게(kg)를 받아 요금을 알려 준다\n# 요금 = 기본 2000원 + 1kg마다 500원 (소수점 아래 원은 버림)\nweight = int(input())\nname = input()\nfee = 2000 + int(weight * 500)\nprint(f\"{name}님, 요금은 {fee}원입니다.\")\n",
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp",
+   "chapter": 3,
+   "spot": "lamp",
+   "icon": "💡",
+   "name": {
+    "ko": "가로등 거리",
+    "en": "Lamp street"
+   },
+   "chapterName": {
+    "ko": "조건문",
+    "en": "if / elif / else"
+   },
+   "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+   "ambient": [
+    {
+     "input": [
+      "0"
+     ]
+    },
+    {
+     "input": [
+      "1"
+     ]
+    },
+    {
+     "input": [
+      "2"
+     ]
+    },
+    {
+     "input": [
+      "3"
+     ]
+    },
+    {
+     "input": [
+      "4"
+     ]
+    },
+    {
+     "input": [
+      "5"
+     ]
+    },
+    {
+     "input": [
+      "6"
+     ]
+    },
+    {
+     "input": [
+      "7"
+     ]
+    },
+    {
+     "input": [
+      "8"
+     ]
+    },
+    {
+     "input": [
+      "9"
+     ]
+    },
+    {
+     "input": [
+      "10"
+     ]
+    },
+    {
+     "input": [
+      "11"
+     ]
+    },
+    {
+     "input": [
+      "12"
+     ]
+    },
+    {
+     "input": [
+      "13"
+     ]
+    },
+    {
+     "input": [
+      "14"
+     ]
+    },
+    {
+     "input": [
+      "15"
+     ]
+    },
+    {
+     "input": [
+      "16"
+     ]
+    },
+    {
+     "input": [
+      "17"
+     ]
+    },
+    {
+     "input": [
+      "18"
+     ]
+    },
+    {
+     "input": [
+      "19"
+     ]
+    },
+    {
+     "input": [
+      "20"
+     ]
+    },
+    {
+     "input": [
+      "21"
+     ]
+    },
+    {
+     "input": [
+      "22"
+     ]
+    },
+    {
+     "input": [
+      "23"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "정오",
+     "whoEn": "Noon",
+     "label": {
+      "ko": "12시",
+      "en": "12:00"
+     },
+     "input": [
+      "12"
+     ],
+     "expect": "OFF"
+    },
+    {
+     "who": "오후",
+     "whoEn": "Afternoon",
+     "label": {
+      "ko": "17시",
+      "en": "17:00"
+     },
+     "input": [
+      "17"
+     ],
+     "expect": "OFF"
+    },
+    {
+     "who": "해질녘",
+     "whoEn": "Dusk",
+     "label": {
+      "ko": "18시",
+      "en": "18:00"
+     },
+     "input": [
+      "18"
+     ],
+     "expect": "ON"
+    },
+    {
+     "who": "한밤",
+     "whoEn": "Late night",
+     "label": {
+      "ko": "22시",
+      "en": "22:00"
+     },
+     "input": [
+      "22"
+     ],
+     "expect": "BRIGHT"
+    },
+    {
+     "who": "새벽",
+     "whoEn": "Small hours",
+     "label": {
+      "ko": "4시",
+      "en": "04:00"
+     },
+     "input": [
+      "4"
+     ],
+     "expect": "BRIGHT"
+    },
+    {
+     "who": "동틀녘",
+     "whoEn": "Dawn",
+     "label": {
+      "ko": "5시",
+      "en": "05:00"
+     },
+     "input": [
+      "5"
+     ],
+     "expect": "ON"
+    },
+    {
+     "who": "아침",
+     "whoEn": "Morning",
+     "label": {
+      "ko": "6시",
+      "en": "06:00"
+     },
+     "input": [
+      "6"
+     ],
+     "expect": "OFF"
+    },
+    {
+     "who": "저녁",
+     "whoEn": "Evening",
+     "label": {
+      "ko": "21시",
+      "en": "21:00"
+     },
+     "input": [
+      "21"
+     ],
+     "expect": "ON",
+     "hidden": true
+    },
+    {
+     "who": "자정",
+     "whoEn": "Midnight",
+     "label": {
+      "ko": "0시",
+      "en": "00:00"
+     },
+     "input": [
+      "0"
+     ],
+     "expect": "BRIGHT",
+     "hidden": true
+    }
+   ],
+   "bugs": [
+    {
+     "id": "and-or",
+     "mc": "and-vs-or",
+     "find": "if hour >= 22 or hour < 5:",
+     "replace": "if hour >= 22 and hour < 5:",
+     "symptom": {
+      "ko": "한밤중에도 가로등이 환해지지 않아요.",
+      "en": "The lamps never go bright late at night."
+     },
+     "hints": [
+      {
+       "ko": "22시 이후이면서 동시에 5시 전인 시각이 있을까요?",
+       "en": "Is any hour both after 22 and before 5?"
+      },
+      {
+       "ko": "둘 중 하나만 맞아도 되면 or를 써요.",
+       "en": "If either one is enough, use or."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "범위를 22시 하나로 좁힘",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour == 22:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n"
+      }
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "id": "gt",
+     "mc": "boundary-compare",
+     "find": "elif hour >= 18",
+     "replace": "elif hour > 18",
+     "symptom": {
+      "ko": "해 질 녘 6시에 거리가 깜깜해요.",
+      "en": "It's pitch dark at 6 PM."
+     },
+     "hints": [
+      {
+       "ko": "18시에 켜져야 해요. 18 > 18 은 참일까요?",
+       "en": "Lamps must be on at 18. Is 18 > 18 true?"
+      },
+      {
+       "ko": "'18시부터'는 >= 18 이에요.",
+       "en": "'From 18' is >= 18."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "17로 당김 → 17시에도 켜짐",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 17 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n"
+      },
+      {
+       "note": "13으로 당김 → 오후 내내 켜짐",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 13 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n"
+      }
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "id": "le",
+     "mc": "boundary-compare",
+     "find": "hour < 6:",
+     "replace": "hour <= 6:",
+     "symptom": {
+      "ko": "아침 6시인데 아직도 가로등이 켜져 있어요.",
+      "en": "Lamps are still on at 6 AM."
+     },
+     "hints": [
+      {
+       "ko": "6시에는 꺼져야 해요. 6 <= 6 은 참일까요?",
+       "en": "Lamps must be off at 6. Is 6 <= 6 true?"
+      },
+      {
+       "ko": "'6시 전까지'는 < 6 이에요.",
+       "en": "'Before 6' is < 6."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "7로 바꿈",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 7:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n"
+      }
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "id": "elif-order",
+     "mc": "elif-order",
+     "find": "if hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")",
+     "replace": "if hour >= 18 or hour < 6:\n    print(\"ON\")\nelif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")",
+     "symptom": {
+      "ko": "한밤중에도 그냥 켜지기만 하고 환해지지 않아요.",
+      "en": "At midnight the lamps are only ON, never BRIGHT."
+     },
+     "hints": [
+      {
+       "ko": "22시에는 위의 두 조건이 모두 참이에요. if/elif는 몇 개를 실행할까요?",
+       "en": "At 22 both conditions are true. How many branches does if/elif run?"
+      },
+      {
+       "ko": "처음 참인 하나만 실행돼요. 좁은 조건(한밤)을 먼저 검사해요.",
+       "en": "Only the first true one runs. Check the narrower one first."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "두 번째도 if로 바꿈 → 두 줄 출력",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 18 or hour < 6:\n    print(\"ON\")\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelse:\n    print(\"OFF\")\n"
+      }
+     ],
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "swap",
+     "mc": "if-else-branch",
+     "find": "    print(\"ON\")\nelse:\n    print(\"OFF\")",
+     "replace": "    print(\"OFF\")\nelse:\n    print(\"ON\")",
+     "symptom": {
+      "ko": "한낮에 가로등이 켜지고 저녁엔 꺼져요!",
+      "en": "Lamps glow at noon and go dark in the evening!"
+     },
+     "hints": [
+      {
+       "ko": "저녁 조건이 참일 때 무엇을 출력하나요?",
+       "en": "What prints when the evening condition is true?"
+      },
+      {
+       "ko": "조건이 참이면 바로 아래(elif 쪽), 거짓이면 else 쪽이 실행돼요.",
+       "en": "True runs the block under it; false runs else."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "조건을 뒤집어 맞추려다 경계가 틀어짐",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour < 18 and hour > 6:\n    print(\"OFF\")\nelse:\n    print(\"ON\")\n"
+      }
+     ],
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "rain",
+     "mc": "combine-conditions",
+     "title": {
+      "ko": "비 오는 날",
+      "en": "Rainy days"
+     },
+     "brief": {
+      "ko": "주민회: \"비 오는 날(rain)엔 어두우니 17시부터 켜 주세요. 한밤 BRIGHT는 그대로요!\"",
+      "en": "Council: \"On rainy days turn lamps ON from 17. Keep BRIGHT at night!\""
+     },
+     "starter": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nweather = input()   # \"rain\" 또는 \"sun\"\n# 의뢰: 비 오는 날(rain)에는 17시부터 ON. 한밤 BRIGHT 규칙은 그대로\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "solution": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nweather = input()   # \"rain\" 또는 \"sun\"\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")\nelif weather == \"rain\" and hour >= 17:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "scenarios": [
+      {
+       "who": "비 오는 오후",
+       "whoEn": "Rainy 17",
+       "label": {
+        "ko": "17시 · 비",
+        "en": "17:00 · rain"
+       },
+       "input": [
+        "17",
+        "rain"
+       ],
+       "expect": "ON"
+      },
+      {
+       "who": "맑은 오후",
+       "whoEn": "Sunny 17",
+       "label": {
+        "ko": "17시 · 맑음",
+        "en": "17:00 · sun"
+       },
+       "input": [
+        "17",
+        "sun"
+       ],
+       "expect": "OFF"
+      },
+      {
+       "who": "비 오는 낮",
+       "whoEn": "Rainy 16",
+       "label": {
+        "ko": "16시 · 비",
+        "en": "16:00 · rain"
+       },
+       "input": [
+        "16",
+        "rain"
+       ],
+       "expect": "OFF"
+      },
+      {
+       "who": "비 오는 한밤",
+       "whoEn": "Rainy 22",
+       "label": {
+        "ko": "22시 · 비",
+        "en": "22:00 · rain"
+       },
+       "input": [
+        "22",
+        "rain"
+       ],
+       "expect": "BRIGHT"
+      },
+      {
+       "who": "맑은 저녁",
+       "whoEn": "Sunny 18",
+       "label": {
+        "ko": "18시 · 맑음",
+        "en": "18:00 · sun"
+       },
+       "input": [
+        "18",
+        "sun"
+       ],
+       "expect": "ON"
+      },
+      {
+       "who": "비 오는 정오",
+       "whoEn": "Rainy noon",
+       "label": {
+        "ko": "12시 · 비",
+        "en": "12:00 · rain"
+       },
+       "input": [
+        "12",
+        "rain"
+       ],
+       "expect": "OFF",
+       "hidden": true
+      }
+     ],
+     "partials": [
+      {
+       "note": "비만 확인함 → 낮에도 켜짐",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nweather = input()   # \"rain\" 또는 \"sun\"\n# 의뢰: 비 오는 날(rain)에는 17시부터 ON. 한밤 BRIGHT 규칙은 그대로\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")\nelif weather == \"rain\":\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n"
+      },
+      {
+       "note": "and 대신 or",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nweather = input()   # \"rain\" 또는 \"sun\"\n# 의뢰: 비 오는 날(rain)에는 17시부터 ON. 한밤 BRIGHT 규칙은 그대로\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")\nelif weather == \"rain\" or hour >= 17:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n"
+      },
+      {
+       "note": "비 조건을 맨 위에 둠 → 한밤 BRIGHT를 덮어씀",
+       "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nweather = input()   # \"rain\" 또는 \"sun\"\n# 의뢰: 비 오는 날(rain)에는 17시부터 ON. 한밤 BRIGHT 규칙은 그대로\nif weather == \"rain\" and hour >= 17:\n    print(\"ON\")\nelif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "비가 오고(and) 17시 이후일 때예요. 이 규칙이 BRIGHT보다 먼저 검사되면 어떻게 될까요?",
+       "en": "It's rain and after 17. What if this rule is checked before BRIGHT?"
+      },
+      {
+       "ko": "기존 ON 다음에 elif weather == \"rain\" and hour >= 17: 를 추가해요.",
+       "en": "Add elif weather == \"rain\" and hour >= 17: after the existing ON branch."
+      }
+     ],
+     "lines": [
+      3,
+      8,
+      9
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "and-or",
+     "b": "gt",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 and hour < 5:\n    print(\"BRIGHT\")\nelif hour > 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "and-or",
+     "b": "le",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 and hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour <= 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "and-or",
+     "b": "swap",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 and hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"OFF\")\nelse:\n    print(\"ON\")\n",
+     "lines": [
+      3,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "a": "gt",
+     "b": "and-or",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 and hour < 5:\n    print(\"BRIGHT\")\nelif hour > 18 or hour < 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "gt",
+     "b": "le",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour > 18 or hour <= 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "a": "gt",
+     "b": "swap",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour > 18 or hour < 6:\n    print(\"OFF\")\nelse:\n    print(\"ON\")\n",
+     "lines": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "a": "le",
+     "b": "and-or",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 and hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour <= 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "le",
+     "b": "gt",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour > 18 or hour <= 6:\n    print(\"ON\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "a": "le",
+     "b": "swap",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour <= 6:\n    print(\"OFF\")\nelse:\n    print(\"ON\")\n",
+     "lines": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "a": "elif-order",
+     "b": "and-or",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 18 or hour < 6:\n    print(\"ON\")\nelif hour >= 22 and hour < 5:\n    print(\"BRIGHT\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "elif-order",
+     "b": "le",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 18 or hour <= 6:\n    print(\"ON\")\nelif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelse:\n    print(\"OFF\")\n",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "swap",
+     "b": "and-or",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 and hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour < 6:\n    print(\"OFF\")\nelse:\n    print(\"ON\")\n",
+     "lines": [
+      3,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "a": "swap",
+     "b": "gt",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour > 18 or hour < 6:\n    print(\"OFF\")\nelse:\n    print(\"ON\")\n",
+     "lines": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "a": "swap",
+     "b": "le",
+     "code": "# 가로등 밝기 (hour: 0~23시)\nhour = int(input())\nif hour >= 22 or hour < 5:\n    print(\"BRIGHT\")\nelif hour >= 18 or hour <= 6:\n    print(\"OFF\")\nelse:\n    print(\"ON\")\n",
+     "lines": [
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flower",
+   "chapter": 4,
+   "spot": "flower",
+   "icon": "🌷",
+   "name": {
+    "ko": "꽃밭",
+    "en": "Flower beds"
+   },
+   "chapterName": {
+    "ko": "for·range",
+    "en": "for / range"
+   },
+   "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n + 1):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n",
+   "ambient": [
+    {
+     "input": [
+      "6"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "토리",
+     "whoEn": "Tori",
+     "label": {
+      "ko": "화단 3개",
+      "en": "3 beds"
+     },
+     "input": [
+      "3"
+     ],
+     "expect": "water 1\nwater 2\nwater 3\ntotal 6"
+    },
+    {
+     "who": "모모",
+     "whoEn": "Momo",
+     "label": {
+      "ko": "화단 1개",
+      "en": "1 bed"
+     },
+     "input": [
+      "1"
+     ],
+     "expect": "water 1\ntotal 1"
+    },
+    {
+     "who": "보리",
+     "whoEn": "Bori",
+     "label": {
+      "ko": "화단 5개",
+      "en": "5 beds"
+     },
+     "input": [
+      "5"
+     ],
+     "expect": "water 1\nwater 2\nwater 3\nwater 4\nwater 5\ntotal 15"
+    },
+    {
+     "who": "하루",
+     "whoEn": "Haru",
+     "label": {
+      "ko": "화단 0개",
+      "en": "0 beds"
+     },
+     "input": [
+      "0"
+     ],
+     "expect": "total 0"
+    },
+    {
+     "who": "나리",
+     "whoEn": "Nari",
+     "label": {
+      "ko": "화단 4개",
+      "en": "4 beds"
+     },
+     "input": [
+      "4"
+     ],
+     "expect": "water 1\nwater 2\nwater 3\nwater 4\ntotal 10",
+     "hidden": true
+    }
+   ],
+   "bugs": [
+    {
+     "id": "range-end",
+     "mc": "range-end",
+     "find": "range(1, n + 1)",
+     "replace": "range(1, n)",
+     "symptom": {
+      "ko": "꼭 마지막 화단만 말라 있어요.",
+      "en": "Only the last bed is always dry."
+     },
+     "hints": [
+      {
+       "ko": "화단 3개일 때 몇 번 화단까지 물을 줬나요? range(1, 3)에는 무엇이 들어 있을까요?",
+       "en": "With 3 beds, which bed was watered last? What is in range(1, 3)?"
+      },
+      {
+       "ko": "range의 끝값은 포함되지 않아요. n까지 하려면 n + 1까지 적어요.",
+       "en": "range stops before the end. Use n + 1 to include n."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "시작을 0으로 → 0번 화단이 생김",
+       "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(0, n + 1):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n"
+      },
+      {
+       "note": "끝을 n + 2로 → 하나 더 줌",
+       "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n + 2):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "id": "range-start",
+     "mc": "range-start",
+     "find": "range(1, n + 1)",
+     "replace": "range(n)",
+     "symptom": {
+      "ko": "있지도 않은 0번 화단에 물을 주고, 마지막 화단은 말라 있어요.",
+      "en": "It waters a bed 0 that doesn't exist, and the last bed is dry."
+     },
+     "hints": [
+      {
+       "ko": "range(3)에는 어떤 수들이 들어 있을까요?",
+       "en": "What numbers are in range(3)?"
+      },
+      {
+       "ko": "range(n)은 0부터 n-1까지예요. 1부터 n까지는 range(1, n + 1)이에요.",
+       "en": "range(n) is 0..n-1. For 1..n use range(1, n + 1)."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "시작만 1로 → 끝이 빠짐",
+       "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "id": "reset-in-loop",
+     "mc": "init-in-loop",
+     "find": "total = 0\nfor bed in range(1, n + 1):\n",
+     "replace": "for bed in range(1, n + 1):\n    total = 0\n",
+     "symptom": {
+      "ko": "물을 다 줬는데 물통 계산이 맞지 않아요. 화단이 없을 땐 아예 고장!",
+      "en": "The cup total is wrong, and with no beds it crashes!"
+     },
+     "hints": [
+      {
+       "ko": "반복이 한 바퀴 돌 때마다 total에 무슨 일이 생기나요?",
+       "en": "What happens to total on every pass of the loop?"
+      },
+      {
+       "ko": "합계는 반복 앞에서 한 번만 0으로 만들어요.",
+       "en": "Set total to 0 once, before the loop."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "앞에도 0을 넣었지만 반복 안의 0은 그대로",
+       "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n + 1):\n    total = 0\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n"
+      }
+     ],
+     "lines": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "print-in-loop",
+     "mc": "indent-scope",
+     "find": "\nprint(\"total\", total)",
+     "replace": "\n    print(\"total\", total)",
+     "symptom": {
+      "ko": "물 줄 때마다 합계 방송이 나와서 시끄러워요.",
+      "en": "It announces the total after every single bed!"
+     },
+     "hints": [
+      {
+       "ko": "합계 방송은 몇 번 나와야 하나요? 그 줄은 반복 안에 있나요, 밖에 있나요?",
+       "en": "How many times should the total be announced? Is that line inside the loop?"
+      },
+      {
+       "ko": "한 번만 할 일은 들여쓰기를 빼서 반복 밖에 둬요.",
+       "en": "Unindent things to do once so they sit outside the loop."
+      }
+     ],
+     "wrongFixes": [],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "id": "overwrite",
+     "mc": "accumulate",
+     "find": "total = total + bed",
+     "replace": "total = bed",
+     "symptom": {
+      "ko": "물을 15컵 줬는데 5컵만 썼대요.",
+      "en": "It used 15 cups but says 5."
+     },
+     "hints": [
+      {
+       "ko": "total = bed 는 total에 무엇을 남기나요?",
+       "en": "What does total = bed leave in total?"
+      },
+      {
+       "ko": "이전 값에 더하려면 total = total + bed 예요.",
+       "en": "To add to the previous value: total = total + bed."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "bed 대신 n을 더함",
+       "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n + 1):\n    print(\"water\", bed)\n    total = total + n\nprint(\"total\", total)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "even",
+     "mc": "range-step",
+     "title": {
+      "ko": "짝수 화단만",
+      "en": "Even beds only"
+     },
+     "brief": {
+      "ko": "정원사: \"오늘은 짝수 번 화단만 물을 주고, 준 물의 합을 알려 주세요.\"",
+      "en": "Gardener: \"Water only even-numbered beds today and report the total.\""
+     },
+     "starter": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\n# 의뢰: 짝수 번 화단(2, 4, 6, …)에만 물을 주고 total도 그만큼만 세어 주세요\ntotal = 0\nfor bed in range(1, n + 1):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n",
+     "solution": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(2, n + 1, 2):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n",
+     "scenarios": [
+      {
+       "who": "토리",
+       "whoEn": "Tori",
+       "label": {
+        "ko": "화단 5개",
+        "en": "5 beds"
+       },
+       "input": [
+        "5"
+       ],
+       "expect": "water 2\nwater 4\ntotal 6"
+      },
+      {
+       "who": "모모",
+       "whoEn": "Momo",
+       "label": {
+        "ko": "화단 4개",
+        "en": "4 beds"
+       },
+       "input": [
+        "4"
+       ],
+       "expect": "water 2\nwater 4\ntotal 6"
+      },
+      {
+       "who": "하루",
+       "whoEn": "Haru",
+       "label": {
+        "ko": "화단 1개",
+        "en": "1 bed"
+       },
+       "input": [
+        "1"
+       ],
+       "expect": "total 0"
+      },
+      {
+       "who": "보리",
+       "whoEn": "Bori",
+       "label": {
+        "ko": "화단 6개",
+        "en": "6 beds"
+       },
+       "input": [
+        "6"
+       ],
+       "expect": "water 2\nwater 4\nwater 6\ntotal 12"
+      },
+      {
+       "who": "나리",
+       "whoEn": "Nari",
+       "label": {
+        "ko": "화단 7개",
+        "en": "7 beds"
+       },
+       "input": [
+        "7"
+       ],
+       "expect": "water 2\nwater 4\nwater 6\ntotal 12",
+       "hidden": true
+      }
+     ],
+     "partials": [
+      {
+       "note": "0부터 2씩 → 0번 화단",
+       "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(0, n + 1, 2):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n"
+      },
+      {
+       "note": "끝을 n으로 → 마지막 짝수 화단이 빠짐",
+       "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(2, n, 2):\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "range에 세 번째 값(간격)을 줄 수 있어요.",
+       "en": "range takes a third value: the step."
+      },
+      {
+       "ko": "range(2, n + 1, 2)는 2, 4, … n 이하의 짝수예요.",
+       "en": "range(2, n + 1, 2) gives even numbers up to n."
+      }
+     ],
+     "lines": [
+      2,
+      4
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "range-end",
+     "b": "print-in-loop",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n):\n    print(\"water\", bed)\n    total = total + bed\n    print(\"total\", total)\n",
+     "lines": [
+      4,
+      7
+     ]
+    },
+    {
+     "a": "range-end",
+     "b": "overwrite",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n):\n    print(\"water\", bed)\n    total = bed\nprint(\"total\", total)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "range-start",
+     "b": "print-in-loop",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(n):\n    print(\"water\", bed)\n    total = total + bed\n    print(\"total\", total)\n",
+     "lines": [
+      4,
+      7
+     ]
+    },
+    {
+     "a": "range-start",
+     "b": "overwrite",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(n):\n    print(\"water\", bed)\n    total = bed\nprint(\"total\", total)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "reset-in-loop",
+     "b": "range-end",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\nfor bed in range(1, n):\n    total = 0\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "a": "reset-in-loop",
+     "b": "range-start",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\nfor bed in range(n):\n    total = 0\n    print(\"water\", bed)\n    total = total + bed\nprint(\"total\", total)\n",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "a": "reset-in-loop",
+     "b": "print-in-loop",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\nfor bed in range(1, n + 1):\n    total = 0\n    print(\"water\", bed)\n    total = total + bed\n    print(\"total\", total)\n",
+     "lines": [
+      2,
+      4,
+      7
+     ]
+    },
+    {
+     "a": "reset-in-loop",
+     "b": "overwrite",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\nfor bed in range(1, n + 1):\n    total = 0\n    print(\"water\", bed)\n    total = bed\nprint(\"total\", total)\n",
+     "lines": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "print-in-loop",
+     "b": "range-end",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n):\n    print(\"water\", bed)\n    total = total + bed\n    print(\"total\", total)\n",
+     "lines": [
+      4,
+      7
+     ]
+    },
+    {
+     "a": "print-in-loop",
+     "b": "range-start",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(n):\n    print(\"water\", bed)\n    total = total + bed\n    print(\"total\", total)\n",
+     "lines": [
+      4,
+      7
+     ]
+    },
+    {
+     "a": "print-in-loop",
+     "b": "reset-in-loop",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\nfor bed in range(1, n + 1):\n    total = 0\n    print(\"water\", bed)\n    total = total + bed\n    print(\"total\", total)\n",
+     "lines": [
+      2,
+      4,
+      7
+     ]
+    },
+    {
+     "a": "print-in-loop",
+     "b": "overwrite",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n + 1):\n    print(\"water\", bed)\n    total = bed\n    print(\"total\", total)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "overwrite",
+     "b": "range-end",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n):\n    print(\"water\", bed)\n    total = bed\nprint(\"total\", total)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "overwrite",
+     "b": "range-start",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(n):\n    print(\"water\", bed)\n    total = bed\nprint(\"total\", total)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "overwrite",
+     "b": "reset-in-loop",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\nfor bed in range(1, n + 1):\n    total = 0\n    print(\"water\", bed)\n    total = bed\nprint(\"total\", total)\n",
+     "lines": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "a": "overwrite",
+     "b": "print-in-loop",
+     "code": "# 꽃밭 물뿌리개: 1번부터 n번 화단까지 차례로 물을 준다 (k번 화단은 물 k컵)\nn = int(input())\ntotal = 0\nfor bed in range(1, n + 1):\n    print(\"water\", bed)\n    total = bed\n    print(\"total\", total)\n",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "chapter": 5,
+   "spot": "tower",
+   "icon": "🔔",
+   "name": {
+    "ko": "시계탑",
+    "en": "Clock tower"
+   },
+   "chapterName": {
+    "ko": "while·break",
+    "en": "while / break"
+   },
+   "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n",
+   "ambient": [
+    {
+     "input": [
+      "3"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "3시",
+     "whoEn": "3 o'clock",
+     "label": {
+      "ko": "3시",
+      "en": "3:00"
+     },
+     "input": [
+      "3"
+     ],
+     "expect": "DONG\nDONG\nDONG\nrang 3"
+    },
+    {
+     "who": "1시",
+     "whoEn": "1 o'clock",
+     "label": {
+      "ko": "1시",
+      "en": "1:00"
+     },
+     "input": [
+      "1"
+     ],
+     "expect": "DONG\nrang 1"
+    },
+    {
+     "who": "12시",
+     "whoEn": "Noon",
+     "label": {
+      "ko": "12시",
+      "en": "12:00"
+     },
+     "input": [
+      "12"
+     ],
+     "expect": "DONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nrang 12"
+    },
+    {
+     "who": "15시",
+     "whoEn": "15:00",
+     "label": {
+      "ko": "15시",
+      "en": "15:00"
+     },
+     "input": [
+      "15"
+     ],
+     "expect": "DONG\nDONG\nDONG\nrang 3"
+    },
+    {
+     "who": "13시",
+     "whoEn": "13:00",
+     "label": {
+      "ko": "13시",
+      "en": "13:00"
+     },
+     "input": [
+      "13"
+     ],
+     "expect": "DONG\nrang 1",
+     "hidden": true
+    },
+    {
+     "who": "23시",
+     "whoEn": "23:00",
+     "label": {
+      "ko": "23시",
+      "en": "23:00"
+     },
+     "input": [
+      "23"
+     ],
+     "expect": "DONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nrang 11",
+     "hidden": true
+    }
+   ],
+   "bugs": [
+    {
+     "id": "no-update",
+     "mc": "while-update",
+     "find": "    count = count + 1\n",
+     "replace": "",
+     "symptom": {
+      "ko": "종이 멈추지 않고 계속 울려요! 마을이 잠을 못 자요.",
+      "en": "The bell won't stop ringing! Nobody can sleep."
+     },
+     "hints": [
+      {
+       "ko": "while 조건 count < hour 는 언제 거짓이 될까요? count는 바뀌고 있나요?",
+       "en": "When does count < hour become false? Does count ever change?"
+      },
+      {
+       "ko": "한 번 울릴 때마다 count를 1씩 늘려야 해요.",
+       "en": "Increase count by 1 each time the bell rings."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "count 증가를 반복 밖에 둠",
+       "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\ncount = count + 1\nprint(\"rang\", count)\n"
+      }
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "id": "le",
+     "mc": "loop-off-by-one",
+     "find": "while count < hour:",
+     "replace": "while count <= hour:",
+     "symptom": {
+      "ko": "3시인데 종이 4번 울려요.",
+      "en": "At 3 o'clock it rings 4 times."
+     },
+     "hints": [
+      {
+       "ko": "count가 0, 1, 2, 3일 때 각각 울려요. 몇 번일까요?",
+       "en": "It rings at count 0, 1, 2, 3. How many is that?"
+      },
+      {
+       "ko": "0부터 시작하면 < hour 가 정확히 hour번이에요.",
+       "en": "Starting at 0, < hour is exactly hour times."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "count를 1부터 시작 → 마지막 'rang' 숫자가 하나 큼",
+       "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 1\nwhile count <= hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "id": "dedent",
+     "mc": "indent-scope",
+     "find": "    count = count + 1\n",
+     "replace": "count = count + 1\n",
+     "symptom": {
+      "ko": "종이 멈추지 않아요. 분명 count를 늘렸는데요?",
+      "en": "It never stops — but count is increased, isn't it?"
+     },
+     "hints": [
+      {
+       "ko": "count = count + 1 줄은 반복 안에 있나요?",
+       "en": "Is the count = count + 1 line inside the loop?"
+      },
+      {
+       "ko": "반복할 줄은 while 아래로 들여 써야 해요.",
+       "en": "Lines that repeat must be indented under while."
+      }
+     ],
+     "wrongFixes": [],
+     "lines": [
+      8
+     ]
+    },
+    {
+     "id": "direction",
+     "mc": "while-meaning",
+     "find": "while count < hour:",
+     "replace": "while count > hour:",
+     "symptom": {
+      "ko": "시계탑이 조용해요. 종이 한 번도 안 울려요.",
+      "en": "The tower is silent. It never rings."
+     },
+     "hints": [
+      {
+       "ko": "처음에 count는 0이에요. 0 > 3 은 참일까요?",
+       "en": "count starts at 0. Is 0 > 3 true?"
+      },
+      {
+       "ko": "while 조건은 '계속할 조건'이에요. 울린 횟수가 시각보다 적은 동안 울려요.",
+       "en": "The condition says when to keep going: while count is less than hour."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "!= 로 바꿨지만 hour + 1까지 감",
+       "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count != hour + 1:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "id": "pm",
+     "mc": "boundary-compare",
+     "find": "if hour > 12:",
+     "replace": "if hour >= 12:",
+     "symptom": {
+      "ko": "정오 12시에 종이 한 번도 안 울려요.",
+      "en": "At noon the bell doesn't ring at all."
+     },
+     "hints": [
+      {
+       "ko": "12시에 12를 빼면 몇 번 울릴까요?",
+       "en": "If you subtract 12 at noon, how many rings are left?"
+      },
+      {
+       "ko": "13시부터 빼야 하니 > 12 예요.",
+       "en": "Subtract only from 13 on: > 12."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "11보다 크면으로 바꿈 → 12시가 여전히 0번",
+       "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 11:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
+      }
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "night",
+     "mc": "break-condition",
+     "title": {
+      "ko": "밤에는 3번까지",
+      "en": "Quiet at night"
+     },
+     "brief": {
+      "ko": "이웃들: \"밤 9시(21시)부터는 종을 3번까지만 울려 주세요. 낮에는 그대로요.\"",
+      "en": "Neighbours: \"From 21:00, ring at most 3 times. Daytime stays the same.\""
+     },
+     "starter": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\n# 의뢰: 21시 이후에는 3번 울리면 멈추게(break) 해 주세요\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n",
+     "solution": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nnight = hour >= 21\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    if night and count == 3:\n        break\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n",
+     "scenarios": [
+      {
+       "who": "21시",
+       "whoEn": "21:00",
+       "label": {
+        "ko": "21시",
+        "en": "21:00"
+       },
+       "input": [
+        "21"
+       ],
+       "expect": "DONG\nDONG\nDONG\nrang 3"
+      },
+      {
+       "who": "20시",
+       "whoEn": "20:00",
+       "label": {
+        "ko": "20시",
+        "en": "20:00"
+       },
+       "input": [
+        "20"
+       ],
+       "expect": "DONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nDONG\nrang 8"
+      },
+      {
+       "who": "23시",
+       "whoEn": "23:00",
+       "label": {
+        "ko": "23시",
+        "en": "23:00"
+       },
+       "input": [
+        "23"
+       ],
+       "expect": "DONG\nDONG\nDONG\nrang 3"
+      },
+      {
+       "who": "2시",
+       "whoEn": "2:00",
+       "label": {
+        "ko": "2시",
+        "en": "2:00"
+       },
+       "input": [
+        "2"
+       ],
+       "expect": "DONG\nDONG\nrang 2"
+      },
+      {
+       "who": "22시",
+       "whoEn": "22:00",
+       "label": {
+        "ko": "22시",
+        "en": "22:00"
+       },
+       "input": [
+        "22"
+       ],
+       "expect": "DONG\nDONG\nDONG\nrang 3",
+       "hidden": true
+      }
+     ],
+     "partials": [
+      {
+       "note": "12시간제로 바꾼 뒤에 밤인지 검사 → 절대 참이 안 됨",
+       "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    if hour >= 21 and count == 3:\n        break\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
+      },
+      {
+       "note": "밤 조건 없이 3번에서 멈춤",
+       "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    if count == 3:\n        break\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "hour는 중간에 12를 빼서 바뀌어요. 밤인지는 언제 알아 둬야 할까요?",
+       "en": "hour changes when 12 is subtracted. When must you note that it's night?"
+      },
+      {
+       "ko": "맨 처음에 night = hour >= 21 로 저장하고, 반복 안에서 night and count == 3 이면 break 해요.",
+       "en": "Save night = hour >= 21 first, then break when night and count == 3."
+      }
+     ],
+     "lines": [
+      3,
+      8,
+      9
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "no-update",
+     "b": "le",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count <= hour:\n    print(\"DONG\")\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "no-update",
+     "b": "direction",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count > hour:\n    print(\"DONG\")\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "no-update",
+     "b": "pm",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      7
+     ]
+    },
+    {
+     "a": "le",
+     "b": "no-update",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count <= hour:\n    print(\"DONG\")\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "le",
+     "b": "dedent",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count <= hour:\n    print(\"DONG\")\ncount = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      8
+     ]
+    },
+    {
+     "a": "le",
+     "b": "pm",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count <= hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "dedent",
+     "b": "le",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count <= hour:\n    print(\"DONG\")\ncount = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      8
+     ]
+    },
+    {
+     "a": "dedent",
+     "b": "direction",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count > hour:\n    print(\"DONG\")\ncount = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      8
+     ]
+    },
+    {
+     "a": "dedent",
+     "b": "pm",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\ncount = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      8
+     ]
+    },
+    {
+     "a": "direction",
+     "b": "no-update",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count > hour:\n    print(\"DONG\")\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "direction",
+     "b": "dedent",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour > 12:\n    hour = hour - 12\ncount = 0\nwhile count > hour:\n    print(\"DONG\")\ncount = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      6,
+      8
+     ]
+    },
+    {
+     "a": "direction",
+     "b": "pm",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count > hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "pm",
+     "b": "no-update",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      7
+     ]
+    },
+    {
+     "a": "pm",
+     "b": "le",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count <= hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "pm",
+     "b": "dedent",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count < hour:\n    print(\"DONG\")\ncount = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      8
+     ]
+    },
+    {
+     "a": "pm",
+     "b": "direction",
+     "code": "# 시계탑 종: 시각만큼 종을 울린다 (13시부터는 12를 뺀 수만큼)\nhour = int(input())\nif hour >= 12:\n    hour = hour - 12\ncount = 0\nwhile count > hour:\n    print(\"DONG\")\n    count = count + 1\nprint(\"rang\", count)\n",
+     "lines": [
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "chapter": 6,
+   "spot": "bus",
+   "icon": "🚌",
+   "name": {
+    "ko": "버스 정류장",
+    "en": "Bus stop"
+   },
+   "chapterName": {
+    "ko": "리스트",
+    "en": "Lists"
+   },
+   "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+   "ambient": [
+    {
+     "input": [
+      "2"
+     ],
+     "vars": {
+      "line": [
+       "토리",
+       "모모",
+       "하루"
+      ],
+      "late": "나리"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "기사님",
+     "whoEn": "Driver",
+     "label": {
+      "ko": "빈자리 2",
+      "en": "2 seats"
+     },
+     "input": [
+      "2"
+     ],
+     "expect": "bus: ['토리', '모모']\nwait: ['하루', '나리']",
+     "vars": {
+      "line": [
+       "토리",
+       "모모",
+       "하루"
+      ],
+      "late": "나리"
+     }
+    },
+    {
+     "who": "기사님",
+     "whoEn": "Driver",
+     "label": {
+      "ko": "빈자리 4",
+      "en": "4 seats"
+     },
+     "input": [
+      "4"
+     ],
+     "expect": "bus: ['토리', '모모', '하루', '나리']\nwait: []",
+     "vars": {
+      "line": [
+       "토리",
+       "모모",
+       "하루"
+      ],
+      "late": "나리"
+     }
+    },
+    {
+     "who": "기사님",
+     "whoEn": "Driver",
+     "label": {
+      "ko": "빈자리 0",
+      "en": "0 seats"
+     },
+     "input": [
+      "0"
+     ],
+     "expect": "bus: []\nwait: ['토리', '모모', '하루', '나리']",
+     "vars": {
+      "line": [
+       "토리",
+       "모모",
+       "하루"
+      ],
+      "late": "나리"
+     }
+    },
+    {
+     "who": "기사님",
+     "whoEn": "Driver",
+     "label": {
+      "ko": "빈자리 1",
+      "en": "1 seat"
+     },
+     "input": [
+      "1"
+     ],
+     "expect": "bus: ['보리']\nwait: ['차차']",
+     "vars": {
+      "line": [
+       "보리"
+      ],
+      "late": "차차"
+     }
+    },
+    {
+     "who": "기사님",
+     "whoEn": "Driver",
+     "label": {
+      "ko": "빈자리 3",
+      "en": "3 seats"
+     },
+     "input": [
+      "3"
+     ],
+     "expect": "bus: ['도도', '루루', '미미']\nwait: ['소소', '가가']",
+     "hidden": true,
+     "vars": {
+      "line": [
+       "도도",
+       "루루",
+       "미미",
+       "소소"
+      ],
+      "late": "가가"
+     }
+    }
+   ],
+   "bugs": [
+    {
+     "id": "index-1",
+     "mc": "index-zero",
+     "find": "riders = line[:seats]\nwaiting = line[seats:]",
+     "replace": "riders = line[1:seats + 1]\nwaiting = line[seats + 1:]",
+     "symptom": {
+      "ko": "맨 앞에 서 있던 토리가 버스를 못 타고 사라졌어요!",
+      "en": "Tori, first in line, never boarded and vanished!"
+     },
+     "hints": [
+      {
+       "ko": "맨 앞 사람은 몇 번 칸에 있을까요?",
+       "en": "Which index holds the first person?"
+      },
+      {
+       "ko": "리스트 번호는 0부터예요. line[:seats]는 0번부터 seats개예요.",
+       "en": "Indexes start at 0. line[:seats] takes the first seats people."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "riders만 고치고 waiting은 그대로",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nriders = line[:seats]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n"
+      }
+     ],
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "append-none",
+     "mc": "append-returns-none",
+     "find": "line.append(late)",
+     "replace": "line = line.append(late)",
+     "symptom": {
+      "ko": "나리가 오자마자 줄 전체가 사라졌어요!",
+      "en": "When Nari arrived, the whole line vanished!"
+     },
+     "hints": [
+      {
+       "ko": "line.append(late)가 돌려주는 값은 무엇일까요? 그걸 line에 다시 넣으면?",
+       "en": "What does line.append(late) return? What if you store that in line?"
+      },
+      {
+       "ko": "append는 리스트를 직접 바꾸고 None을 돌려줘요. line = 없이 line.append(late)만 써요.",
+       "en": "append changes the list and returns None. Just write line.append(late)."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "+ 로 붙이려 함 → 리스트 + 글자",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line + late\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "id": "insert-front",
+     "mc": "append-vs-insert",
+     "find": "line.append(late)",
+     "replace": "line.insert(0, late)",
+     "symptom": {
+      "ko": "늦게 온 나리가 새치기해서 맨 앞에 섰어요!",
+      "en": "Nari arrived last but cut to the front!"
+     },
+     "hints": [
+      {
+       "ko": "insert(0, late)는 나리를 어디에 넣을까요?",
+       "en": "Where does insert(0, late) put Nari?"
+      },
+      {
+       "ko": "맨 뒤에 붙일 때는 append예요.",
+       "en": "append adds to the end."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "1번 자리에 넣음",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.insert(1, late)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "id": "slice-gap",
+     "mc": "slice-end",
+     "find": "waiting = line[seats:]",
+     "replace": "waiting = line[seats + 1:]",
+     "symptom": {
+      "ko": "버스가 떠나자 하루가 줄에서 사라졌어요.",
+      "en": "When the bus left, Haru disappeared from the line."
+     },
+     "hints": [
+      {
+       "ko": "line[:2]는 0, 1번이에요. 그럼 남은 사람은 몇 번부터일까요?",
+       "en": "line[:2] is indexes 0 and 1. Where do the remaining people start?"
+      },
+      {
+       "ko": "[:seats]와 [seats:]는 빈틈없이 나뉘어요.",
+       "en": "[:seats] and [seats:] split with no gap."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "seats - 1부터 → 한 명이 두 번",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nriders = line[:seats]\nwaiting = line[seats - 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "id": "plus-str",
+     "mc": "list-plus",
+     "find": "line.append(late)",
+     "replace": "line = line + late",
+     "symptom": {
+      "ko": "나리를 줄에 세우려다 정류장 기계가 멈췄어요.",
+      "en": "The stop's machine crashed adding Nari to the line."
+     },
+     "hints": [
+      {
+       "ko": "리스트 + 글자는 될까요? 오류 메시지를 읽어 보세요.",
+       "en": "Can you + a list and a string? Read the error."
+      },
+      {
+       "ko": "+ 로 붙이려면 [late]처럼 리스트로 감싸요. append를 써도 돼요.",
+       "en": "Wrap it: line + [late]. Or use append."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "list(late) → 글자가 쪼개짐",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line + list(late)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "vip",
+     "mc": "list-ops",
+     "title": {
+      "ko": "노약자 우선",
+      "en": "Priority rider"
+     },
+     "brief": {
+      "ko": "기사님: \"priority(노약자 주민)를 줄 맨 앞에 세우고, 마지막 줄에 남은 사람 수를 'left N'으로 알려 주세요.\"",
+      "en": "Driver: \"Put priority at the very front, and print 'left N' with how many are still waiting.\""
+     },
+     "starter": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\n# 의뢰: priority를 줄 맨 앞에 세우고, 끝에 left 남은 사람 수 를 출력해 주세요\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "solution": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nline.insert(0, priority)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\nprint(\"left\", len(waiting))\n",
+     "scenarios": [
+      {
+       "who": "기사님",
+       "whoEn": "Driver",
+       "label": {
+        "ko": "빈자리 2",
+        "en": "2 seats"
+       },
+       "input": [
+        "2"
+       ],
+       "expect": "bus: ['바다', '토리']\nwait: ['모모', '하루', '나리']\nleft 3",
+       "vars": {
+        "line": [
+         "토리",
+         "모모",
+         "하루"
+        ],
+        "late": "나리",
+        "priority": "바다"
+       }
+      },
+      {
+       "who": "기사님",
+       "whoEn": "Driver",
+       "label": {
+        "ko": "빈자리 5",
+        "en": "5 seats"
+       },
+       "input": [
+        "5"
+       ],
+       "expect": "bus: ['바다', '토리', '모모', '하루', '나리']\nwait: []\nleft 0",
+       "vars": {
+        "line": [
+         "토리",
+         "모모",
+         "하루"
+        ],
+        "late": "나리",
+        "priority": "바다"
+       }
+      },
+      {
+       "who": "기사님",
+       "whoEn": "Driver",
+       "label": {
+        "ko": "빈자리 1",
+        "en": "1 seat"
+       },
+       "input": [
+        "1"
+       ],
+       "expect": "bus: ['별이']\nwait: ['보리', '차차']\nleft 2",
+       "vars": {
+        "line": [
+         "보리"
+        ],
+        "late": "차차",
+        "priority": "별이"
+       }
+      },
+      {
+       "who": "기사님",
+       "whoEn": "Driver",
+       "label": {
+        "ko": "빈자리 2",
+        "en": "2 seats"
+       },
+       "input": [
+        "2"
+       ],
+       "expect": "bus: ['해님', '도도']\nwait: ['루루', '가가']\nleft 2",
+       "hidden": true,
+       "vars": {
+        "line": [
+         "도도",
+         "루루"
+        ],
+        "late": "가가",
+        "priority": "해님"
+       }
+      }
+     ],
+     "partials": [
+      {
+       "note": "priority를 append → 맨 뒤",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nline.append(priority)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\nprint(\"left\", len(waiting))\n"
+      },
+      {
+       "note": "남은 사람 대신 전체 줄 수",
+       "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.append(late)\nline.insert(0, priority)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\nprint(\"left\", len(line))\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "맨 앞에 넣는 메서드는 무엇이었죠? 남은 사람은 어느 리스트에 있나요?",
+       "en": "Which method puts someone at the front? Which list holds those left?"
+      },
+      {
+       "ko": "line.insert(0, priority)를 자르기 전에 하고, 끝에 print(\"left\", len(waiting))을 써요.",
+       "en": "insert(0, priority) before slicing, then print(\"left\", len(waiting))."
+      }
+     ],
+     "lines": [
+      5,
+      10
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "index-1",
+     "b": "append-none",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line.append(late)\nriders = line[1:seats + 1]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "index-1",
+     "b": "insert-front",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.insert(0, late)\nriders = line[1:seats + 1]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "index-1",
+     "b": "plus-str",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line + late\nriders = line[1:seats + 1]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "append-none",
+     "b": "index-1",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line.append(late)\nriders = line[1:seats + 1]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "append-none",
+     "b": "insert-front",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line.insert(0, late)\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "a": "append-none",
+     "b": "slice-gap",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line.append(late)\nriders = line[:seats]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "append-none",
+     "b": "plus-str",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line = line + late\nriders = line[:seats]\nwaiting = line[seats:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "a": "insert-front",
+     "b": "index-1",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.insert(0, late)\nriders = line[1:seats + 1]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "insert-front",
+     "b": "slice-gap",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.insert(0, late)\nriders = line[:seats]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "slice-gap",
+     "b": "append-none",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line.append(late)\nriders = line[:seats]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "slice-gap",
+     "b": "insert-front",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline.insert(0, late)\nriders = line[:seats]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "slice-gap",
+     "b": "plus-str",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line + late\nriders = line[:seats]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      6
+     ]
+    },
+    {
+     "a": "plus-str",
+     "b": "index-1",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line + late\nriders = line[1:seats + 1]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "a": "plus-str",
+     "b": "slice-gap",
+     "code": "# 버스 정류장: 줄 맨 앞부터 빈자리(seats)만큼 태운다\n# line(줄 선 주민)과 late(막 도착한 주민)는 정류장 게시판에서 받아 온다\nseats = int(input())\nline = line + late\nriders = line[:seats]\nwaiting = line[seats + 1:]\nprint(\"bus:\", riders)\nprint(\"wait:\", waiting)\n",
+     "lines": [
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "chapter": 7,
+   "spot": "store",
+   "icon": "🧺",
+   "name": {
+    "ko": "잡화점",
+    "en": "General store"
+   },
+   "chapterName": {
+    "ko": "딕셔너리",
+    "en": "Dictionaries"
+   },
+   "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have >= want:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+   "ambient": [
+    {
+     "input": [
+      "사과",
+      "2"
+     ],
+     "vars": {
+      "stock": {
+       "사과": 3,
+       "빵": 0,
+       "우유": 5
+      }
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "토리",
+     "whoEn": "Tori",
+     "label": {
+      "ko": "사과 2개",
+      "en": "2 apples"
+     },
+     "input": [
+      "사과",
+      "2"
+     ],
+     "expect": "sold 사과 2\n{'사과': 1, '빵': 0, '우유': 5}",
+     "vars": {
+      "stock": {
+       "사과": 3,
+       "빵": 0,
+       "우유": 5
+      }
+     }
+    },
+    {
+     "who": "모모",
+     "whoEn": "Momo",
+     "label": {
+      "ko": "빵 1개",
+      "en": "1 bread"
+     },
+     "input": [
+      "빵",
+      "1"
+     ],
+     "expect": "sorry 빵 0\n{'사과': 3, '빵': 0, '우유': 5}",
+     "vars": {
+      "stock": {
+       "사과": 3,
+       "빵": 0,
+       "우유": 5
+      }
+     }
+    },
+    {
+     "who": "하루",
+     "whoEn": "Haru",
+     "label": {
+      "ko": "연필 1개",
+      "en": "1 pencil"
+     },
+     "input": [
+      "연필",
+      "1"
+     ],
+     "expect": "sorry 연필 0\n{'사과': 3, '빵': 0, '우유': 5}",
+     "vars": {
+      "stock": {
+       "사과": 3,
+       "빵": 0,
+       "우유": 5
+      }
+     }
+    },
+    {
+     "who": "보리",
+     "whoEn": "Bori",
+     "label": {
+      "ko": "우유 5개",
+      "en": "5 milk"
+     },
+     "input": [
+      "우유",
+      "5"
+     ],
+     "expect": "sold 우유 5\n{'사과': 3, '빵': 0, '우유': 0}",
+     "vars": {
+      "stock": {
+       "사과": 3,
+       "빵": 0,
+       "우유": 5
+      }
+     }
+    },
+    {
+     "who": "나리",
+     "whoEn": "Nari",
+     "label": {
+      "ko": "사과 4개",
+      "en": "4 apples"
+     },
+     "input": [
+      "사과",
+      "4"
+     ],
+     "expect": "sorry 사과 3\n{'사과': 3, '빵': 0, '우유': 5}",
+     "hidden": true,
+     "vars": {
+      "stock": {
+       "사과": 3,
+       "빵": 0,
+       "우유": 5
+      }
+     }
+    }
+   ],
+   "bugs": [
+    {
+     "id": "bracket",
+     "mc": "missing-key",
+     "find": "have = stock.get(item, 0)",
+     "replace": "have = stock[item]",
+     "symptom": {
+      "ko": "가게에 없는 연필을 찾자 계산대가 멈췄어요.",
+      "en": "Asking for a pencil the store doesn't carry crashed the till."
+     },
+     "hints": [
+      {
+       "ko": "장부에 연필이라는 키가 있나요? 없는 키를 [ ]로 꺼내면?",
+       "en": "Is pencil a key in the ledger? What happens reading a missing key with [ ]?"
+      },
+      {
+       "ko": "stock.get(item, 0)은 없을 때 0을 돌려줘요.",
+       "en": "stock.get(item, 0) returns 0 when it's missing."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "get(item)만 → None",
+       "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item)\nif have >= want:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n"
+      }
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "id": "literal",
+     "mc": "key-literal",
+     "find": "stock[item] = have - want",
+     "replace": "stock[\"item\"] = have - want",
+     "symptom": {
+      "ko": "장부에 'item'이라는 이상한 물건이 생겼어요.",
+      "en": "A strange product called 'item' appeared in the ledger."
+     },
+     "hints": [
+      {
+       "ko": "장부 출력을 보세요. 어떤 키가 새로 생겼나요?",
+       "en": "Look at the printed ledger. Which key is new?"
+      },
+      {
+       "ko": "변수 item에 든 이름을 키로 쓰려면 따옴표를 빼요.",
+       "en": "Drop the quotes to use the name stored in item."
+      }
+     ],
+     "wrongFixes": [],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "id": "no-store",
+     "mc": "update-dict",
+     "find": "stock[item] = have - want",
+     "replace": "have = have - want",
+     "symptom": {
+      "ko": "사과를 팔았는데 장부의 사과 개수가 그대로예요.",
+      "en": "Apples were sold but the ledger didn't change."
+     },
+     "hints": [
+      {
+       "ko": "have = have - want 는 무엇을 바꾸나요? 장부(stock)도 바뀔까요?",
+       "en": "What does have = have - want change? Does stock change too?"
+      },
+      {
+       "ko": "장부를 바꾸려면 stock[item] = … 으로 다시 적어요.",
+       "en": "To change the ledger, assign stock[item] = …."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "장부에 want를 적음",
+       "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have >= want:\n    stock[item] = want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n"
+      }
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "id": "get-none",
+     "mc": "get-default",
+     "find": "stock.get(item, 0)",
+     "replace": "stock.get(item)",
+     "symptom": {
+      "ko": "연필을 찾는 손님에게 계산대가 오류를 냈어요.",
+      "en": "The till errored for a pencil customer."
+     },
+     "hints": [
+      {
+       "ko": "장부에 없는 물건이면 get(item)은 무엇을 돌려줄까요?",
+       "en": "What does get(item) return for something not in the ledger?"
+      },
+      {
+       "ko": "get(item, 0)처럼 없을 때 쓸 기본값을 숫자로 줘요.",
+       "en": "Give a numeric default: get(item, 0)."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "기본값을 글자 \"0\"으로",
+       "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, \"0\")\nif have >= want:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n"
+      }
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "id": "gt",
+     "mc": "boundary-compare",
+     "find": "if have >= want:",
+     "replace": "if have > want:",
+     "symptom": {
+      "ko": "우유 5개가 있는데 5개를 달라니까 없대요.",
+      "en": "There are 5 milks, but asking for 5 says sorry."
+     },
+     "hints": [
+      {
+       "ko": "재고와 원하는 개수가 똑같을 때도 팔 수 있어야 해요.",
+       "en": "When stock equals the request, you can still sell."
+      },
+      {
+       "ko": "같아도 되면 >= 예요.",
+       "en": "If equal is fine, use >=."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "원하는 개수에 1을 더해 비교",
+       "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have > want + 1:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "restock",
+     "mc": "dict-accumulate",
+     "title": {
+      "ko": "입고 장부",
+      "en": "Restock"
+     },
+     "brief": {
+      "ko": "창고지기: \"새 물건이 들어오면 장부에 더해 주세요. 처음 보는 물건이면 새로 적고요!\"",
+      "en": "Keeper: \"Add deliveries to the ledger. New products get a new line!\""
+     },
+     "starter": "# 잡화점 입고: 물건 이름과 들어온 개수(qty)를 받아 장부(stock)에 더한다\nitem = input()\nqty = int(input())\n# 의뢰: stock에 qty만큼 더해 주세요. 장부에 없던 물건이면 새로 적어 주세요\nprint(stock)\n",
+     "solution": "# 잡화점 입고: 물건 이름과 들어온 개수(qty)를 받아 장부(stock)에 더한다\nitem = input()\nqty = int(input())\nstock[item] = stock.get(item, 0) + qty\nprint(stock)\n",
+     "scenarios": [
+      {
+       "who": "배달부",
+       "whoEn": "Courier",
+       "label": {
+        "ko": "빵 4개",
+        "en": "4 bread"
+       },
+       "input": [
+        "빵",
+        "4"
+       ],
+       "expect": "{'사과': 3, '빵': 4, '우유': 5}",
+       "vars": {
+        "stock": {
+         "사과": 3,
+         "빵": 0,
+         "우유": 5
+        }
+       }
+      },
+      {
+       "who": "배달부",
+       "whoEn": "Courier",
+       "label": {
+        "ko": "사과 2개",
+        "en": "2 apples"
+       },
+       "input": [
+        "사과",
+        "2"
+       ],
+       "expect": "{'사과': 5, '빵': 0, '우유': 5}",
+       "vars": {
+        "stock": {
+         "사과": 3,
+         "빵": 0,
+         "우유": 5
+        }
+       }
+      },
+      {
+       "who": "배달부",
+       "whoEn": "Courier",
+       "label": {
+        "ko": "연필 7개",
+        "en": "7 pencils"
+       },
+       "input": [
+        "연필",
+        "7"
+       ],
+       "expect": "{'사과': 3, '빵': 0, '우유': 5, '연필': 7}",
+       "vars": {
+        "stock": {
+         "사과": 3,
+         "빵": 0,
+         "우유": 5
+        }
+       }
+      },
+      {
+       "who": "배달부",
+       "whoEn": "Courier",
+       "label": {
+        "ko": "우유 1개",
+        "en": "1 milk"
+       },
+       "input": [
+        "우유",
+        "1"
+       ],
+       "expect": "{'사과': 3, '빵': 0, '우유': 6}",
+       "hidden": true,
+       "vars": {
+        "stock": {
+         "사과": 3,
+         "빵": 0,
+         "우유": 5
+        }
+       }
+      }
+     ],
+     "partials": [
+      {
+       "note": "덮어쓰기 → 원래 개수가 사라짐",
+       "code": "item = input()\nqty = int(input())\nstock[item] = qty\nprint(stock)\n"
+      },
+      {
+       "note": "[ ]로 꺼냄 → 새 물건에서 오류",
+       "code": "item = input()\nqty = int(input())\nstock[item] = stock[item] + qty\nprint(stock)\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "이미 있는 물건은 더하고, 없으면 0에서 시작하면 돼요. 어떤 메서드가 '없으면 기본값'을 줄까요?",
+       "en": "Add to existing ones; new ones start at 0. Which method gives a default?"
+      },
+      {
+       "ko": "stock[item] = stock.get(item, 0) + qty",
+       "en": "stock[item] = stock.get(item, 0) + qty"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "bracket",
+     "b": "literal",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock[item]\nif have >= want:\n    stock[\"item\"] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "bracket",
+     "b": "no-store",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock[item]\nif have >= want:\n    have = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "bracket",
+     "b": "gt",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock[item]\nif have > want:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "a": "literal",
+     "b": "bracket",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock[item]\nif have >= want:\n    stock[\"item\"] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "literal",
+     "b": "get-none",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item)\nif have >= want:\n    stock[\"item\"] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "literal",
+     "b": "gt",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have > want:\n    stock[\"item\"] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "no-store",
+     "b": "bracket",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock[item]\nif have >= want:\n    have = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "no-store",
+     "b": "get-none",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item)\nif have >= want:\n    have = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "no-store",
+     "b": "gt",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have > want:\n    have = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "get-none",
+     "b": "literal",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item)\nif have >= want:\n    stock[\"item\"] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "get-none",
+     "b": "no-store",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item)\nif have >= want:\n    have = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      7
+     ]
+    },
+    {
+     "a": "get-none",
+     "b": "gt",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item)\nif have > want:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "a": "gt",
+     "b": "bracket",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock[item]\nif have > want:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "a": "gt",
+     "b": "literal",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have > want:\n    stock[\"item\"] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "gt",
+     "b": "no-store",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item, 0)\nif have > want:\n    have = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "a": "gt",
+     "b": "get-none",
+     "code": "# 잡화점: 손님이 물건 이름과 개수를 말하면 재고에서 판다\n# stock(물건별 재고)은 창고 장부에서 받아 온다\nitem = input()\nwant = int(input())\nhave = stock.get(item)\nif have > want:\n    stock[item] = have - want\n    print(\"sold\", item, want)\nelse:\n    print(\"sorry\", item, have)\nprint(stock)\n",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "chapter": 8,
+   "spot": "sign",
+   "icon": "🪧",
+   "name": {
+    "ko": "간판 가게",
+    "en": "Sign shop"
+   },
+   "chapterName": {
+    "ko": "문자열 메서드",
+    "en": "String methods"
+   },
+   "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n",
+   "ambient": [
+    {
+     "input": [
+      "  bug ville  "
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "빵집",
+     "whoEn": "Bakery",
+     "label": {
+      "ko": "'  bug ville  '",
+      "en": "'  bug ville  '"
+     },
+     "input": [
+      "  bug ville  "
+     ],
+     "expect": "BUG-VILLE\n9"
+    },
+    {
+     "who": "카페",
+     "whoEn": "Cafe",
+     "label": {
+      "ko": "'cafe'",
+      "en": "'cafe'"
+     },
+     "input": [
+      "cafe"
+     ],
+     "expect": "CAFE\n4"
+    },
+    {
+     "who": "서점",
+     "whoEn": "Books",
+     "label": {
+      "ko": "' hello world'",
+      "en": "' hello world'"
+     },
+     "input": [
+      " hello world"
+     ],
+     "expect": "HELLO-WORLD\n11"
+    },
+    {
+     "who": "모모네",
+     "whoEn": "Momo's",
+     "label": {
+      "ko": "'Mo Mo '",
+      "en": "'Mo Mo '"
+     },
+     "input": [
+      "Mo Mo "
+     ],
+     "expect": "MO-MO\n5"
+    },
+    {
+     "who": "꽃집",
+     "whoEn": "Florist",
+     "label": {
+      "ko": "'a b c'",
+      "en": "'a b c'"
+     },
+     "input": [
+      "a b c "
+     ],
+     "expect": "A-B-C\n5",
+     "hidden": true
+    }
+   ],
+   "bugs": [
+    {
+     "id": "immutable",
+     "mc": "str-immutable",
+     "find": "text = text.upper()",
+     "replace": "text.upper()",
+     "symptom": {
+      "ko": "간판이 전부 소문자로 나왔어요.",
+      "en": "The signs came out all lowercase."
+     },
+     "hints": [
+      {
+       "ko": "text.upper()를 실행한 뒤 text 안의 글자는 바뀌었을까요?",
+       "en": "After text.upper(), did text itself change?"
+      },
+      {
+       "ko": "문자열 메서드는 새 문자열을 돌려줘요. text = text.upper()처럼 다시 저장해요.",
+       "en": "String methods return a new string. Save it: text = text.upper()."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "upper(text)처럼 씀",
+       "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = upper(text)\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n"
+      }
+     ],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "id": "order",
+     "mc": "method-order",
+     "find": "text = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")",
+     "replace": "text = text.replace(\" \", \"-\")\ntext = text.strip()\ntext = text.upper()",
+     "symptom": {
+      "ko": "간판 양 끝에 '--'가 붙어 나왔어요.",
+      "en": "The signs have '--' stuck on both ends."
+     },
+     "hints": [
+      {
+       "ko": "양 끝의 빈칸이 언제 사라지나요? 그 전에 무슨 일이 있었나요?",
+       "en": "When are the edge spaces removed? What happened before that?"
+      },
+      {
+       "ko": "strip()으로 끝 빈칸을 먼저 지우고 나서 replace 해요.",
+       "en": "strip() first, then replace."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "upper만 앞으로 옮김",
+       "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\ntext = text.strip()\nprint(text)\nprint(len(text))\n"
+      }
+     ],
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "id": "replace-args",
+     "mc": "replace-args",
+     "find": "text.replace(\" \", \"-\")",
+     "replace": "text.replace(\"-\", \" \")",
+     "symptom": {
+      "ko": "단어 사이가 -로 이어지지 않았어요.",
+      "en": "The words aren't joined with -."
+     },
+     "hints": [
+      {
+       "ko": "replace의 첫 번째 값은 '찾을 것', 두 번째는 '바꿀 것'이에요.",
+       "en": "replace takes (what to find, what to put)."
+      },
+      {
+       "ko": "빈칸을 찾아 -로 바꾸려면 replace(\" \", \"-\")예요.",
+       "en": "To turn spaces into -: replace(\" \", \"-\")."
+      }
+     ],
+     "wrongFixes": [],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "id": "no-parens",
+     "mc": "method-parens",
+     "find": "text = text.upper()",
+     "replace": "text = text.upper",
+     "symptom": {
+      "ko": "간판 기계가 이상한 오류를 내며 멈췄어요.",
+      "en": "The sign machine crashed with a strange error."
+     },
+     "hints": [
+      {
+       "ko": "메서드 이름만 쓰는 것과 ()를 붙이는 것은 무엇이 다를까요?",
+       "en": "What's the difference between a method's name and calling it with ()?"
+      },
+      {
+       "ko": "실행하려면 text.upper()처럼 괄호를 붙여요.",
+       "en": "Add parentheses to run it: text.upper()."
+      }
+     ],
+     "wrongFixes": [],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "id": "lstrip",
+     "mc": "strip-sides",
+     "find": "text = text.strip()",
+     "replace": "text = text.lstrip()",
+     "symptom": {
+      "ko": "간판 오른쪽 끝에 -가 매달려 있어요.",
+      "en": "A - dangles at the right end of the sign."
+     },
+     "hints": [
+      {
+       "ko": "왼쪽 빈칸은 사라졌는데 오른쪽은요?",
+       "en": "The left spaces are gone. What about the right?"
+      },
+      {
+       "ko": "양쪽을 모두 지우는 건 strip()이에요.",
+       "en": "strip() trims both sides."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "rstrip으로 바꿈 → 왼쪽이 남음",
+       "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.rstrip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n"
+      }
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "short",
+     "mc": "slice-limit",
+     "title": {
+      "ko": "간판은 8칸까지",
+      "en": "Max 8 cells"
+     },
+     "brief": {
+      "ko": "간판장이: \"간판은 최대 8칸이에요. 넘치면 앞 7글자에 '~'를 붙여 8칸으로 맞춰 주세요.\"",
+      "en": "Sign maker: \"Signs hold 8 cells. If longer, keep the first 7 and add '~'.\""
+     },
+     "starter": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\n# 의뢰: 8칸이 넘으면 앞 7글자 + \"~\"로 줄여 주세요\nprint(text)\nprint(len(text))\n",
+     "solution": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\nif len(text) > 8:\n    text = text[:7] + \"~\"\nprint(text)\nprint(len(text))\n",
+     "scenarios": [
+      {
+       "who": "빵집",
+       "whoEn": "Bakery",
+       "label": {
+        "ko": "'bug ville'",
+        "en": "'bug ville'"
+       },
+       "input": [
+        "bug ville"
+       ],
+       "expect": "BUG-VIL~\n8"
+      },
+      {
+       "who": "카페",
+       "whoEn": "Cafe",
+       "label": {
+        "ko": "'cafe'",
+        "en": "'cafe'"
+       },
+       "input": [
+        "cafe"
+       ],
+       "expect": "CAFE\n4"
+      },
+      {
+       "who": "문구점",
+       "whoEn": "Stationer",
+       "label": {
+        "ko": "'abcdefgh'",
+        "en": "'abcdefgh'"
+       },
+       "input": [
+        "abcdefgh"
+       ],
+       "expect": "ABCDEFGH\n8"
+      },
+      {
+       "who": "서점",
+       "whoEn": "Books",
+       "label": {
+        "ko": "'hello world'",
+        "en": "'hello world'"
+       },
+       "input": [
+        "hello world"
+       ],
+       "expect": "HELLO-W~\n8"
+      },
+      {
+       "who": "약국",
+       "whoEn": "Pharmacy",
+       "label": {
+        "ko": "'abcdefghi'",
+        "en": "'abcdefghi'"
+       },
+       "input": [
+        "abcdefghi"
+       ],
+       "expect": "ABCDEFG~\n8",
+       "hidden": true
+      }
+     ],
+     "partials": [
+      {
+       "note": "앞 8글자 + ~ → 9칸",
+       "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\nif len(text) > 8:\n    text = text[:8] + \"~\"\nprint(text)\nprint(len(text))\n"
+      },
+      {
+       "note": ">= 8 → 딱 8칸도 줄여 버림",
+       "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper()\ntext = text.replace(\" \", \"-\")\nif len(text) >= 8:\n    text = text[:7] + \"~\"\nprint(text)\nprint(len(text))\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "text[:7]은 몇 글자일까요? 딱 8칸인 간판은 줄여야 할까요?",
+       "en": "How many characters is text[:7]? Should an exactly-8 sign be shortened?"
+      },
+      {
+       "ko": "if len(text) > 8: 일 때 text = text[:7] + \"~\"",
+       "en": "if len(text) > 8: text = text[:7] + \"~\""
+      }
+     ],
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "immutable",
+     "b": "replace-args",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext.upper()\ntext = text.replace(\"-\", \" \")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "a": "immutable",
+     "b": "lstrip",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.lstrip()\ntext.upper()\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "a": "order",
+     "b": "immutable",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.replace(\" \", \"-\")\ntext = text.strip()\ntext.upper()\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "order",
+     "b": "replace-args",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.replace(\"-\", \" \")\ntext = text.strip()\ntext = text.upper()\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "order",
+     "b": "no-parens",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.replace(\" \", \"-\")\ntext = text.strip()\ntext = text.upper\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "order",
+     "b": "lstrip",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.replace(\" \", \"-\")\ntext = text.lstrip()\ntext = text.upper()\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "a": "replace-args",
+     "b": "immutable",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext.upper()\ntext = text.replace(\"-\", \" \")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "a": "replace-args",
+     "b": "no-parens",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper\ntext = text.replace(\"-\", \" \")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "a": "replace-args",
+     "b": "lstrip",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.lstrip()\ntext = text.upper()\ntext = text.replace(\"-\", \" \")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "no-parens",
+     "b": "replace-args",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.strip()\ntext = text.upper\ntext = text.replace(\"-\", \" \")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "a": "no-parens",
+     "b": "lstrip",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.lstrip()\ntext = text.upper\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "a": "lstrip",
+     "b": "immutable",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.lstrip()\ntext.upper()\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "a": "lstrip",
+     "b": "replace-args",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.lstrip()\ntext = text.upper()\ntext = text.replace(\"-\", \" \")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      5
+     ]
+    },
+    {
+     "a": "lstrip",
+     "b": "no-parens",
+     "code": "# 간판 가게: 주문서 글자를 간판 글자로 다듬는다\ntext = input()\ntext = text.lstrip()\ntext = text.upper\ntext = text.replace(\" \", \"-\")\nprint(text)\nprint(len(text))\n",
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "chapter": 9,
+   "spot": "bridge",
+   "icon": "🌉",
+   "name": {
+    "ko": "다리 관리소",
+    "en": "Bridge office"
+   },
+   "chapterName": {
+    "ko": "함수",
+    "en": "Functions"
+   },
+   "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+   "ambient": [
+    {
+     "input": [
+      "30",
+      "50"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "who": "토리 수레",
+     "whoEn": "Tori's cart",
+     "label": {
+      "ko": "수레 30 · 짐 50",
+      "en": "cart 30 · load 50"
+     },
+     "input": [
+      "30",
+      "50"
+     ],
+     "expect": "cross 80"
+    },
+    {
+     "who": "모모 수레",
+     "whoEn": "Momo's cart",
+     "label": {
+      "ko": "수레 60 · 짐 50",
+      "en": "cart 60 · load 50"
+     },
+     "input": [
+      "60",
+      "50"
+     ],
+     "expect": "stop 110"
+    },
+    {
+     "who": "보리 수레",
+     "whoEn": "Bori's cart",
+     "label": {
+      "ko": "수레 40 · 짐 60",
+      "en": "cart 40 · load 60"
+     },
+     "input": [
+      "40",
+      "60"
+     ],
+     "expect": "cross 100"
+    },
+    {
+     "who": "하루 수레",
+     "whoEn": "Haru's cart",
+     "label": {
+      "ko": "수레 100 · 짐 1",
+      "en": "cart 100 · load 1"
+     },
+     "input": [
+      "100",
+      "1"
+     ],
+     "expect": "stop 101"
+    },
+    {
+     "who": "나리 수레",
+     "whoEn": "Nari's cart",
+     "label": {
+      "ko": "수레 10 · 짐 0",
+      "en": "cart 10 · load 0"
+     },
+     "input": [
+      "10",
+      "0"
+     ],
+     "expect": "cross 10",
+     "hidden": true
+    }
+   ],
+   "bugs": [
+    {
+     "id": "print-return",
+     "mc": "print-vs-return",
+     "find": "    return cart + load",
+     "replace": "    print(cart + load)",
+     "symptom": {
+      "ko": "무게판에 숫자는 떴는데, 관리소가 그 숫자를 못 받아서 멈췄어요.",
+      "en": "The scale shows a number, but the office can't use it and crashes."
+     },
+     "hints": [
+      {
+       "ko": "total_weight를 부른 곳(w = …)에는 어떤 값이 들어올까요?",
+       "en": "What value lands in w = total_weight(...)?"
+      },
+      {
+       "ko": "print는 보여 주기만 해요. 값을 돌려주려면 return을 써요.",
+       "en": "print only shows. Use return to give the value back."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "print 다음에 return 없이 계산만",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    print(cart + load)\n    cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n"
+      }
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "id": "no-return",
+     "mc": "missing-return",
+     "find": "    return cart + load",
+     "replace": "    cart + load",
+     "symptom": {
+      "ko": "수레가 오자 다리 관리소가 None이라며 멈췄어요.",
+      "en": "The office froze, saying None, when a cart came."
+     },
+     "hints": [
+      {
+       "ko": "total_weight 함수는 계산한 값을 어떻게 돌려주나요?",
+       "en": "How does total_weight hand back its result?"
+      },
+      {
+       "ko": "계산 앞에 return을 붙여요.",
+       "en": "Put return in front of the calculation."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "결과를 변수에만 저장",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    result = cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n"
+      }
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "id": "arg-order",
+     "mc": "arg-order",
+     "find": "can_cross(w, 100)",
+     "replace": "can_cross(100, w)",
+     "symptom": {
+      "ko": "가벼운 수레는 막고, 무거운 수레는 건너보내요! 다리가 위험해요.",
+      "en": "It stops light carts and lets heavy ones cross! Danger!"
+     },
+     "hints": [
+      {
+       "ko": "can_cross(weight, limit)에서 첫 번째 자리는 무엇이죠? 지금 무엇이 들어가나요?",
+       "en": "In can_cross(weight, limit), what's the first slot? What are you passing?"
+      },
+      {
+       "ko": "인자는 정의한 순서대로 들어가요. can_cross(w, 100)이에요.",
+       "en": "Arguments fill parameters in order: can_cross(w, 100)."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "호출은 두고 비교만 뒤집음 → 딱 100kg에서 틀림",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight > limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n"
+      }
+     ],
+     "lines": [
+      13
+     ]
+    },
+    {
+     "id": "scope",
+     "mc": "local-scope",
+     "find": "print(\"cross\", w)",
+     "replace": "print(\"cross\", weight)",
+     "symptom": {
+      "ko": "수레가 건너가려는 순간 관리소가 '그런 이름 없음'이라며 멈췄어요.",
+      "en": "As the cart started across, the office said 'no such name'."
+     },
+     "hints": [
+      {
+       "ko": "weight라는 이름은 어디에서 만들어졌나요? 함수 밖에서도 있을까요?",
+       "en": "Where was weight created? Does it exist outside the function?"
+      },
+      {
+       "ko": "함수 밖에서는 무게를 담은 변수 w를 써요.",
+       "en": "Outside, use w, which holds the weight."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "limit을 출력",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", limit)\nelse:\n    print(\"stop\", w)\n"
+      }
+     ],
+     "lines": [
+      14
+     ]
+    },
+    {
+     "id": "lt",
+     "mc": "boundary-compare",
+     "find": "    if weight <= limit:",
+     "replace": "    if weight < limit:",
+     "symptom": {
+      "ko": "딱 100kg인 수레를 막아 버렸어요. 한도까지는 괜찮은데요.",
+      "en": "It stopped a cart of exactly 100kg — that's allowed!"
+     },
+     "hints": [
+      {
+       "ko": "한도 100kg '까지' 건널 수 있어요. 100 < 100 은?",
+       "en": "Up to 100 is fine. Is 100 < 100 true?"
+      },
+      {
+       "ko": "같아도 되면 <= 예요.",
+       "en": "If equal is fine, use <=."
+      }
+     ],
+     "wrongFixes": [
+      {
+       "note": "한도를 110으로 넉넉히 늘림 → 101kg 수레도 통과",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 110):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n"
+      }
+     ],
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "toll",
+     "mc": "write-function",
+     "title": {
+      "ko": "통행료 함수",
+      "en": "Toll function"
+     },
+     "brief": {
+      "ko": "관리소장: \"toll(weight) 함수를 완성해 주세요. 50kg까지는 무료, 넘으면 (무게-50)×10원이에요.\"",
+      "en": "Manager: \"Finish toll(weight): free up to 50kg, otherwise (weight-50)×10.\""
+     },
+     "starter": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ndef toll(weight):\n    # 의뢰: 통행료를 계산해서 return 해 주세요\n    pass\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\n    print(\"toll\", toll(w))\nelse:\n    print(\"stop\", w)\n",
+     "solution": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ndef toll(weight):\n    if weight <= 50:\n        return 0\n    return (weight - 50) * 10\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\n    print(\"toll\", toll(w))\nelse:\n    print(\"stop\", w)\n",
+     "scenarios": [
+      {
+       "who": "토리 수레",
+       "whoEn": "Tori's cart",
+       "label": {
+        "ko": "수레 30 · 짐 50",
+        "en": "cart 30 · load 50"
+       },
+       "input": [
+        "30",
+        "50"
+       ],
+       "expect": "cross 80\ntoll 300"
+      },
+      {
+       "who": "모모 수레",
+       "whoEn": "Momo's cart",
+       "label": {
+        "ko": "수레 20 · 짐 30",
+        "en": "cart 20 · load 30"
+       },
+       "input": [
+        "20",
+        "30"
+       ],
+       "expect": "cross 50\ntoll 0"
+      },
+      {
+       "who": "하루 수레",
+       "whoEn": "Haru's cart",
+       "label": {
+        "ko": "수레 10 · 짐 20",
+        "en": "cart 10 · load 20"
+       },
+       "input": [
+        "10",
+        "20"
+       ],
+       "expect": "cross 30\ntoll 0"
+      },
+      {
+       "who": "보리 수레",
+       "whoEn": "Bori's cart",
+       "label": {
+        "ko": "수레 60 · 짐 50",
+        "en": "cart 60 · load 50"
+       },
+       "input": [
+        "60",
+        "50"
+       ],
+       "expect": "stop 110"
+      },
+      {
+       "who": "나리 수레",
+       "whoEn": "Nari's cart",
+       "label": {
+        "ko": "수레 26 · 짐 25",
+        "en": "cart 26 · load 25"
+       },
+       "input": [
+        "26",
+        "25"
+       ],
+       "expect": "cross 51\ntoll 10",
+       "hidden": true
+      }
+     ],
+     "partials": [
+      {
+       "note": "print로만 보여 줌 → toll None",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ndef toll(weight):\n    if weight <= 50:\n        print(0)\n    else:\n        print((weight - 50) * 10)\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\n    print(\"toll\", toll(w))\nelse:\n    print(\"stop\", w)\n"
+      },
+      {
+       "note": "무료 구간을 빼먹음",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ndef toll(weight):\n    return weight * 10\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\n    print(\"toll\", toll(w))\nelse:\n    print(\"stop\", w)\n"
+      },
+      {
+       "note": "50 미만만 무료가 아닌 (무게-50)을 그대로 → 음수 요금",
+       "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ndef toll(weight):\n    return (weight - 50) * 10\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\n    print(\"toll\", toll(w))\nelse:\n    print(\"stop\", w)\n"
+      }
+     ],
+     "hints": [
+      {
+       "ko": "50kg 이하일 때와 넘을 때, 두 경우에 각각 무엇을 return할까요?",
+       "en": "What should it return up to 50kg, and above?"
+      },
+      {
+       "ko": "if weight <= 50: return 0, 그 밖에는 return (weight - 50) * 10",
+       "en": "if weight <= 50: return 0; otherwise return (weight - 50) * 10"
+      }
+     ],
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "print-return",
+     "b": "arg-order",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    print(cart + load)\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      13
+     ]
+    },
+    {
+     "a": "print-return",
+     "b": "scope",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    print(cart + load)\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      14
+     ]
+    },
+    {
+     "a": "print-return",
+     "b": "lt",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    print(cart + load)\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "no-return",
+     "b": "arg-order",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      13
+     ]
+    },
+    {
+     "a": "no-return",
+     "b": "scope",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      14
+     ]
+    },
+    {
+     "a": "no-return",
+     "b": "lt",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    cart + load\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "arg-order",
+     "b": "print-return",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    print(cart + load)\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      13
+     ]
+    },
+    {
+     "a": "arg-order",
+     "b": "no-return",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      13
+     ]
+    },
+    {
+     "a": "arg-order",
+     "b": "scope",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      13,
+      14
+     ]
+    },
+    {
+     "a": "arg-order",
+     "b": "lt",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      6,
+      13
+     ]
+    },
+    {
+     "a": "scope",
+     "b": "print-return",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    print(cart + load)\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      14
+     ]
+    },
+    {
+     "a": "scope",
+     "b": "no-return",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      14
+     ]
+    },
+    {
+     "a": "scope",
+     "b": "arg-order",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight <= limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      13,
+      14
+     ]
+    },
+    {
+     "a": "scope",
+     "b": "lt",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      6,
+      14
+     ]
+    },
+    {
+     "a": "lt",
+     "b": "print-return",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    print(cart + load)\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "lt",
+     "b": "no-return",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    cart + load\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      3,
+      6
+     ]
+    },
+    {
+     "a": "lt",
+     "b": "arg-order",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(100, w):\n    print(\"cross\", w)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      6,
+      13
+     ]
+    },
+    {
+     "a": "lt",
+     "b": "scope",
+     "code": "# 다리 관리소: 수레가 다리를 건너도 되는지 판단한다 (한도 100kg)\ndef total_weight(cart, load):\n    return cart + load\n\ndef can_cross(weight, limit):\n    if weight < limit:\n        return True\n    return False\n\ncart = int(input())\nload = int(input())\nw = total_weight(cart, load)\nif can_cross(w, 100):\n    print(\"cross\", weight)\nelse:\n    print(\"stop\", w)\n",
+     "lines": [
+      6,
+      14
+     ]
+    }
+   ]
+  }
+ ]
 }

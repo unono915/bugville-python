@@ -24,6 +24,7 @@
       <div class="receipt" id="receipt"></div>
     </div>
     <div class="panel" id="panel">
+      <div class="blist" id="bList" role="toolbar" aria-label="오늘의 건물"></div>
       <div class="box tabs"><span id="bName" data-t="pickBuilding">건물을 골라 주세요</span><span class="tag" id="bChapter" hidden></span><div class="spacer"></div><span class="tag" id="bState" hidden></span></div>
       <div class="editor" id="editor">
         <div class="empty" id="editorEmpty" data-t="editorEmpty">마을에서 ❗ 표시가 있는 건물을 누르면 그 건물을 움직이는 파이썬 코드가 여기에 열려요.</div>
@@ -41,6 +42,7 @@
         <button class="btn" id="resetBtn" data-t="reset" disabled>↶ 처음 코드</button>
         <button class="btn" id="hintBtn" data-t="hint" disabled>💡 힌트</button>
         <button class="btn run" id="runBtn" disabled>▶ 실행</button>
+        <button class="btn next" id="nextBtn" hidden>다음 일 →</button>
       </div>
     </div>
   </section>
@@ -62,6 +64,8 @@
 <div class="overlay" id="resultScreen" role="dialog" aria-modal="true"><div class="card">
   <div class="big" style="font-size:32px" id="resultTitle"></div>
   <div class="stats"><div class="stat"><span data-t="fixedLabel">복구</span><b id="rFixed"></b></div><div class="stat"><span data-t="runsLabel">실행 횟수</span><b id="rRuns"></b></div><div class="stat"><span data-t="coinsLabel">코인</span><b id="rCoins"></b></div></div>
+  <div class="label" id="rNotesLabel" data-t="notesLabel">오늘의 수리 노트</div>
+  <div class="notes" id="rNotes"></div>
   <div class="label" data-t="doneCode">완료 코드 (선생님께 제출)</div>
   <div class="code" id="rCode"></div>
   <p class="small" id="rDetail"></p>

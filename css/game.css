@@ -22,12 +22,18 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .bubble{position:absolute;left:12px;top:12px;right:12px;width:max-content;max-width:calc(100% - 24px);background:var(--paper);border:3px solid var(--ink);padding:6px 10px;font-size:14px;box-shadow:var(--shadow);line-height:1.45}
 .bubble:empty{display:none}
 .bubble b{color:var(--accent)}
-.receipt{position:absolute;background:#fffdf3;border:3px solid var(--ink);font-family:"GalmuriMono11",monospace;font-size:13px;padding:6px 8px;box-shadow:var(--shadow);max-width:60%;word-break:break-all;display:none}
-.panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;gap:8px;min-height:0}
+.receipt{position:absolute;white-space:pre-wrap;z-index:2;background:#fffdf3;border:3px solid var(--ink);font-family:"GalmuriMono11",monospace;font-size:13px;padding:6px 8px;box-shadow:var(--shadow);max-width:60%;word-break:break-all;display:none}
+.panel>*{min-width:0}
+.panel{min-width:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto;gap:8px;min-height:0}
 .box{background:var(--surface);border:3px solid var(--ink);box-shadow:var(--bevel),var(--shadow)}
 .tabs{display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:44px}
+#bName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.actions .btn{min-width:0}
 .tag{font-size:12px;background:var(--mid);color:#fff;padding:2px 6px;border:2px solid var(--ink)}
-.tag.bad{background:var(--danger)}.tag.good{background:var(--success)}
+.tag.bad{background:var(--danger)}.tag.good{background:var(--success)}.tag.req{background:#c98b2f}
+.blist{display:flex;gap:6px;flex-wrap:wrap}
+.bitem{border:3px solid var(--ink);background:var(--paper);padding:4px 8px;font-size:13px;min-height:36px;box-shadow:2px 2px 0 var(--ink)}
+.bitem[aria-pressed="true"]{background:#ffd36e}
 /* editor */
 .editor{position:relative;background:var(--code);border:3px solid var(--ink);box-shadow:var(--shadow);min-height:0;overflow:auto;font-family:"GalmuriMono11",monospace;font-size:15px;line-height:24px}
 .editor .wrap{position:relative;min-height:100%;padding:8px 0}
@@ -45,13 +51,21 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 /* scenarios */
 .scen{padding:8px 10px;font-size:13px;max-height:190px;overflow:auto}
 .scen h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
-.row{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:center;padding:4px 0;border-top:2px dashed #c98b6f}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:4px 0;border-top:2px dashed #c98b6f}
 .row:first-of-type{border-top:0}
 .row.run{background:#ffe7b8}
 .face{width:22px;height:22px;image-rendering:pixelated}
 .ok{color:var(--success)}.no{color:var(--danger)}
-.mono{font-family:"GalmuriMono11",monospace;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msg{font-size:13px;padding:6px 10px;line-height:1.5}
+.mono{font-family:"GalmuriMono11",monospace;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:pre;margin:0;font-size:12px;line-height:1.35}
+.who{display:flex;flex-direction:column;min-width:0}
+.who .inp{font-family:"GalmuriMono11",monospace;font-size:11px;color:#6b4a60;overflow-wrap:anywhere}
+.row.hidden-v{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(155,127,150,.12) 6px 12px)}
+.notes{display:grid;gap:6px;text-align:left;margin:6px 0;max-height:220px;overflow:auto}
+.note{background:var(--paper);border:3px solid var(--ink);padding:6px 8px;font-size:13px}
+.note.ok b{color:var(--success)}.note.no b{color:var(--danger)}
+.note p{margin:4px 0 0;line-height:1.5}
+.btn.next{background:#ffd36e;flex:2}
+.msg{font-size:13px;padding:6px 10px;line-height:1.5;white-space:pre-wrap;max-height:140px;overflow:auto}
 .msg:empty{display:none}
 .msg.err{background:#f3d0c4}
 .actions{display:flex;gap:8px}
@@ -89,11 +103,16 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 @media (max-width:700px){
   .app{padding:6px;gap:6px}
   .logo{font-size:15px}.chip{font-size:12px;padding:2px 5px}.chip.coin{display:none}
-  .main{grid-template-columns:1fr;grid-template-rows:34% 1fr}
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:34% 1fr}
   .panel{gap:6px}
   .editor{font-size:13px;line-height:21px}.lines-bg div{height:21px}
-  .scen{max-height:96px}
-  .palette{display:flex}
+  .scen{max-height:110px}
+  .bitem{font-size:12px;min-height:32px;padding:2px 6px}
+  .msg{max-height:90px}
+  .palette{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .palette button{flex:0 0 auto;min-height:38px}
+  .blist{flex-wrap:nowrap;overflow-x:auto}
+  .bitem{flex:0 0 auto;white-space:nowrap}
   .btn{font-size:14px}
   .bubble{font-size:12px}
   .big{font-size:32px}

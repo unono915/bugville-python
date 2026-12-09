@@ -1,0 +1,561 @@
+{
+ "input-is-str": {
+  "chapter": 1,
+  "name": {
+   "ko": "input()은 글자를 돌려준다",
+   "en": "input() returns text"
+  },
+  "card": {
+   "ko": "input()으로 받은 값은 숫자처럼 보여도 문자열이에요. 계산하려면 int()나 float()로 바꿔야 해요. 문자열에 정수를 곱하면 글자가 반복돼요.",
+   "en": "input() always gives a string, even if it looks like a number. Convert with int() or float() before calculating. A string times an int repeats the text."
+  }
+ },
+ "quoted-number": {
+  "chapter": 1,
+  "name": {
+   "ko": "따옴표 안의 숫자는 글자",
+   "en": "A number in quotes is text"
+  },
+  "card": {
+   "ko": "\"3000\"은 숫자가 아니라 글자예요. 계산에 쓸 값은 따옴표 없이 3000으로 적어요.",
+   "en": "\"3000\" is text, not a number. Write values you calculate with as 3000, without quotes."
+  }
+ },
+ "quote-vs-variable": {
+  "chapter": 1,
+  "name": {
+   "ko": "변수 이름에 따옴표를 붙이면 글자 그대로",
+   "en": "Quoting a variable name prints the name"
+  },
+  "card": {
+   "ko": "print(total)은 변수 total의 값을, print(\"total\")은 total이라는 글자 자체를 출력해요.",
+   "en": "print(total) prints the value of total; print(\"total\") prints the word total."
+  }
+ },
+ "int-division": {
+  "chapter": 1,
+  "name": {
+   "ko": "/ 는 실수 나눗셈, // 는 몫",
+   "en": "/ gives a float, // gives the quotient"
+  },
+  "card": {
+   "ko": "/ 는 항상 실수(0.5처럼)를 만들어요. 몇 상자인지처럼 몫이 필요하면 // 를 써요.",
+   "en": "/ always makes a float (like 0.5). Use // when you need the whole quotient, like how many boxes."
+  }
+ },
+ "mod-meaning": {
+  "chapter": 1,
+  "name": {
+   "ko": "% 는 나머지",
+   "en": "% is the remainder"
+  },
+  "card": {
+   "ko": "a % b 는 a를 b로 나눈 나머지예요. 상자에 담고 남은 개수를 구할 때 써요.",
+   "en": "a % b is the remainder of a divided by b — what is left over after filling boxes."
+  }
+ },
+ "assign-is-snapshot": {
+  "chapter": 1,
+  "name": {
+   "ko": "대입은 그 순간의 값으로 계산된다",
+   "en": "Assignment uses the value at that moment"
+  },
+  "card": {
+   "ko": "total = count * price 는 그 줄을 실행하는 순간의 count로 한 번 계산해요. 나중에 count가 바뀌어도 total은 저절로 바뀌지 않아요. 코드는 위에서 아래로 차례대로 실행돼요.",
+   "en": "total = count * price is calculated once, with count's value at that moment. Changing count later does not update total. Code runs top to bottom."
+  }
+ },
+ "fstring-prefix": {
+  "chapter": 2,
+  "name": {
+   "ko": "f-문자열에는 f를 붙인다",
+   "en": "f-strings need the f"
+  },
+  "card": {
+   "ko": "문자열 앞에 f를 붙여야 {name} 자리에 변수 값이 들어가요. f가 없으면 중괄호까지 글자 그대로 출력돼요.",
+   "en": "Only with an f before the quotes do {name} slots get filled. Without f, the braces print as-is."
+  }
+ },
+ "str-num-concat": {
+  "chapter": 2,
+  "name": {
+   "ko": "문자열 + 숫자는 안 된다",
+   "en": "You can't + a string and a number"
+  },
+  "card": {
+   "ko": "문자열끼리만 + 로 이어 붙일 수 있어요. 숫자는 str()로 바꾸거나 f-문자열을 써요.",
+   "en": "+ only joins strings to strings. Convert numbers with str(), or use an f-string."
+  }
+ },
+ "print-sep": {
+  "chapter": 2,
+  "name": {
+   "ko": "print의 쉼표는 띄어쓰기를 넣는다",
+   "en": "Commas in print add spaces"
+  },
+  "card": {
+   "ko": "print(a, b)는 a와 b 사이에 빈칸을 하나 넣어요. 빈칸 없이 붙이려면 f-문자열이나 sep=\"\"를 써요.",
+   "en": "print(a, b) puts a space between a and b. To join without spaces, use an f-string or sep=\"\"."
+  }
+ },
+ "int-vs-float": {
+  "chapter": 2,
+  "name": {
+   "ko": "int()는 소수점 글자를 못 바꾼다",
+   "en": "int() can't read decimal text"
+  },
+  "card": {
+   "ko": "int(\"2.5\")는 오류가 나요. 소수점이 있는 값은 float()로 바꿔요. int(2.5)처럼 숫자를 바꾸면 소수점 아래를 버려요.",
+   "en": "int(\"2.5\") is an error. Use float() for decimals. int(2.5) on a number drops the decimals."
+  }
+ },
+ "input-order": {
+  "chapter": 2,
+  "name": {
+   "ko": "input()은 들어온 순서대로 읽는다",
+   "en": "input() reads values in order"
+  },
+  "card": {
+   "ko": "input()을 부를 때마다 다음 값을 하나씩 읽어요. 이름이 먼저 오면 첫 input()이 이름이에요.",
+   "en": "Each input() call reads the next value. If the name comes first, the first input() is the name."
+  }
+ },
+ "and-vs-or": {
+  "chapter": 3,
+  "name": {
+   "ko": "and는 둘 다, or는 하나만",
+   "en": "and needs both, or needs one"
+  },
+  "card": {
+   "ko": "A and B는 둘 다 참일 때만, A or B는 하나만 참이어도 참이에요. '22시 이후이거나 5시 전'처럼 밤은 or로 이어요.",
+   "en": "A and B is true only if both are; A or B if either is. 'after 22 or before 5' needs or."
+  }
+ },
+ "boundary-compare": {
+  "chapter": 3,
+  "name": {
+   "ko": "경계값: > 와 >= 는 한 칸 차이",
+   "en": "Boundaries: > vs >="
+  },
+  "card": {
+   "ko": "18시 '부터'는 >= 18, 6시 '전까지'는 < 6 이에요. 경계값 하나를 직접 넣어 보면 차이가 보여요.",
+   "en": "'From 18' is >= 18; 'before 6' is < 6. Try the boundary value itself to see the difference."
+  }
+ },
+ "elif-order": {
+  "chapter": 3,
+  "name": {
+   "ko": "if/elif는 위에서부터 첫 참 하나만",
+   "en": "if/elif runs only the first true branch"
+  },
+  "card": {
+   "ko": "if·elif는 위에서부터 검사해서 처음 참인 곳 하나만 실행해요. 더 좁은 조건(한밤)을 넓은 조건(밤)보다 먼저 써야 해요.",
+   "en": "if/elif checks from the top and runs only the first true branch. Put the narrower condition before the broader one."
+  }
+ },
+ "if-else-branch": {
+  "chapter": 3,
+  "name": {
+   "ko": "참이면 if 쪽, 거짓이면 else 쪽",
+   "en": "True runs if, false runs else"
+  },
+  "card": {
+   "ko": "조건이 참일 때 if 아래 줄이, 거짓일 때 else 아래 줄이 실행돼요.",
+   "en": "When the condition is true the if block runs; otherwise the else block runs."
+  }
+ },
+ "range-end": {
+  "chapter": 4,
+  "name": {
+   "ko": "range의 끝값은 포함되지 않는다",
+   "en": "range stops before the end value"
+  },
+  "card": {
+   "ko": "range(1, n)은 1부터 n-1까지예요. n까지 포함하려면 range(1, n + 1)을 써요.",
+   "en": "range(1, n) goes from 1 to n-1. To include n, use range(1, n + 1)."
+  }
+ },
+ "range-start": {
+  "chapter": 4,
+  "name": {
+   "ko": "range(n)은 0부터 시작한다",
+   "en": "range(n) starts at 0"
+  },
+  "card": {
+   "ko": "range(n)은 0, 1, …, n-1이에요. 1부터 세려면 range(1, n + 1)처럼 시작값을 적어요.",
+   "en": "range(n) is 0, 1, …, n-1. To count from 1, give a start: range(1, n + 1)."
+  }
+ },
+ "init-in-loop": {
+  "chapter": 4,
+  "name": {
+   "ko": "합계 변수는 반복 전에 한 번만 0으로",
+   "en": "Set the total to 0 once, before the loop"
+  },
+  "card": {
+   "ko": "total = 0을 반복 안에 두면 돌 때마다 다시 0이 돼요. 누적할 변수는 반복 밖, 앞에서 한 번 만들어요.",
+   "en": "total = 0 inside the loop resets it every time. Create the running total once, before the loop."
+  }
+ },
+ "indent-scope": {
+  "chapter": 4,
+  "name": {
+   "ko": "들여쓰기가 반복에 속하는 줄을 정한다",
+   "en": "Indentation decides what repeats"
+  },
+  "card": {
+   "ko": "반복문 아래 들여 쓴 줄만 반복돼요. 마지막에 한 번만 할 일은 들여쓰기를 빼서 반복 밖에 둬요.",
+   "en": "Only indented lines repeat. Something to do once at the end goes outside, without the indent."
+  }
+ },
+ "accumulate": {
+  "chapter": 4,
+  "name": {
+   "ko": "누적은 total = total + 값",
+   "en": "Accumulate with total = total + value"
+  },
+  "card": {
+   "ko": "total = bed는 덮어쓰기예요. 더해 가려면 이전 값에 더한 total = total + bed 를 써요.",
+   "en": "total = bed overwrites. To keep adding, use total = total + bed."
+  }
+ },
+ "while-update": {
+  "chapter": 5,
+  "name": {
+   "ko": "while 조건에 쓰는 변수를 반복 안에서 바꾼다",
+   "en": "Change the loop variable inside while"
+  },
+  "card": {
+   "ko": "while은 조건이 참인 동안 계속 돌아요. 조건 속 변수(count)를 반복 안에서 바꾸지 않으면 영원히 멈추지 않아요.",
+   "en": "while repeats as long as its condition is true. If the variable in the condition never changes inside the loop, it never stops."
+  }
+ },
+ "loop-off-by-one": {
+  "chapter": 5,
+  "name": {
+   "ko": "반복 횟수: < 와 <= 는 한 번 차이",
+   "en": "Loop count: < vs <= differ by one"
+  },
+  "card": {
+   "ko": "count가 0부터 시작하면 while count < n 은 정확히 n번 돌아요. <= 를 쓰면 n+1번이에요.",
+   "en": "Starting from 0, while count < n runs exactly n times; <= runs n+1 times."
+  }
+ },
+ "while-meaning": {
+  "chapter": 5,
+  "name": {
+   "ko": "while은 '~하는 동안'이지 '~할 때까지'가 아니다",
+   "en": "while means 'as long as', not 'until'"
+  },
+  "card": {
+   "ko": "while 조건은 계속할 조건이에요. '울린 횟수가 시각보다 적은 동안' 울리므로 count < hour 예요.",
+   "en": "The while condition is the condition to keep going: ring while count < hour."
+  }
+ },
+ "index-zero": {
+  "chapter": 6,
+  "name": {
+   "ko": "리스트 번호는 0부터",
+   "en": "List indexes start at 0"
+  },
+  "card": {
+   "ko": "line[0]이 맨 앞 사람이에요. line[:2]는 0번, 1번 두 사람이에요.",
+   "en": "line[0] is the first person. line[:2] is indexes 0 and 1."
+  }
+ },
+ "append-returns-none": {
+  "chapter": 6,
+  "name": {
+   "ko": "append는 리스트를 바꾸고 None을 돌려준다",
+   "en": "append changes the list and returns None"
+  },
+  "card": {
+   "ko": "line.append(x)는 line 자체를 바꿔요. line = line.append(x)라고 쓰면 line에 None이 들어가요.",
+   "en": "line.append(x) changes line itself. line = line.append(x) stores None in line."
+  }
+ },
+ "append-vs-insert": {
+  "chapter": 6,
+  "name": {
+   "ko": "append는 맨 뒤, insert(0, x)는 맨 앞",
+   "en": "append adds to the end; insert(0, x) to the front"
+  },
+  "card": {
+   "ko": "append는 항상 맨 뒤에 붙여요. 원하는 자리에 넣으려면 insert(번호, 값)을 써요.",
+   "en": "append always adds at the end. Use insert(index, value) to put it elsewhere."
+  }
+ },
+ "slice-end": {
+  "chapter": 6,
+  "name": {
+   "ko": "슬라이스 [a:b]는 b 앞까지",
+   "en": "A slice [a:b] stops before b"
+  },
+  "card": {
+   "ko": "line[:2]와 line[2:]는 겹치지도 빠지지도 않고 정확히 나뉘어요. 끝 번호는 포함되지 않아요.",
+   "en": "line[:2] and line[2:] split the list exactly, with no overlap and no gap. The end index is excluded."
+  }
+ },
+ "list-plus": {
+  "chapter": 6,
+  "name": {
+   "ko": "리스트 + 는 리스트끼리",
+   "en": "+ joins lists to lists"
+  },
+  "card": {
+   "ko": "리스트에 + 로 붙이려면 [late]처럼 리스트로 감싸야 해요. list(\"나리\")는 ['나', '리']로 글자를 쪼개요.",
+   "en": "To + onto a list, wrap the value: [late]. list(\"abc\") splits a string into letters."
+  }
+ },
+ "missing-key": {
+  "chapter": 7,
+  "name": {
+   "ko": "없는 키를 [ ]로 꺼내면 오류",
+   "en": "Reading a missing key with [ ] fails"
+  },
+  "card": {
+   "ko": "stock[item]은 키가 없으면 KeyError예요. stock.get(item, 0)은 없을 때 0을 돌려줘요.",
+   "en": "stock[item] raises KeyError for a missing key. stock.get(item, 0) returns 0 instead."
+  }
+ },
+ "key-literal": {
+  "chapter": 7,
+  "name": {
+   "ko": "stock[\"item\"]과 stock[item]은 다르다",
+   "en": "stock[\"item\"] is not stock[item]"
+  },
+  "card": {
+   "ko": "따옴표를 붙이면 'item'이라는 글자 키가 돼요. 변수 item에 든 물건 이름을 키로 쓰려면 따옴표를 빼요.",
+   "en": "Quotes make the literal key 'item'. To use the name stored in item, drop the quotes."
+  }
+ },
+ "update-dict": {
+  "chapter": 7,
+  "name": {
+   "ko": "딕셔너리 값을 바꾸려면 stock[키] = 값",
+   "en": "Change a dict value with stock[key] = value"
+  },
+  "card": {
+   "ko": "have = have - want는 변수 have만 바꿔요. 장부(stock)를 바꾸려면 stock[item] = … 으로 다시 적어야 해요.",
+   "en": "have = have - want only changes have. To change the dict, assign stock[item] = …."
+  }
+ },
+ "get-default": {
+  "chapter": 7,
+  "name": {
+   "ko": "get(키)는 없으면 None",
+   "en": "get(key) gives None when missing"
+  },
+  "card": {
+   "ko": "stock.get(item)은 키가 없으면 None이에요. 숫자 계산을 하려면 get(item, 0)처럼 기본값을 숫자로 줘요.",
+   "en": "stock.get(item) returns None for a missing key. Give a numeric default: get(item, 0)."
+  }
+ },
+ "str-immutable": {
+  "chapter": 8,
+  "name": {
+   "ko": "문자열 메서드는 새 문자열을 돌려준다",
+   "en": "String methods return a new string"
+  },
+  "card": {
+   "ko": "text.upper()는 text를 바꾸지 않고 바뀐 새 문자열을 돌려줘요. text = text.upper()처럼 다시 저장해야 해요.",
+   "en": "text.upper() doesn't change text; it returns a new string. Save it: text = text.upper()."
+  }
+ },
+ "method-order": {
+  "chapter": 8,
+  "name": {
+   "ko": "다듬는 순서가 결과를 바꾼다",
+   "en": "The order of steps changes the result"
+  },
+  "card": {
+   "ko": "빈칸을 -로 바꾸기 전에 strip()으로 양 끝 빈칸을 먼저 지워야 해요. 순서를 바꾸면 끝의 빈칸까지 -가 돼요.",
+   "en": "Strip the ends before replacing spaces with -, or the edge spaces turn into - too."
+  }
+ },
+ "replace-args": {
+  "chapter": 8,
+  "name": {
+   "ko": "replace(찾을 것, 바꿀 것)",
+   "en": "replace(old, new)"
+  },
+  "card": {
+   "ko": "text.replace(\" \", \"-\")는 빈칸을 찾아 -로 바꿔요. 두 값의 순서가 바뀌면 반대로 동작해요.",
+   "en": "text.replace(\" \", \"-\") finds spaces and makes them -. Swap the arguments and it does the reverse."
+  }
+ },
+ "method-parens": {
+  "chapter": 8,
+  "name": {
+   "ko": "메서드는 ()를 붙여야 실행된다",
+   "en": "Methods run only with ()"
+  },
+  "card": {
+   "ko": "text.upper는 기능 그 자체이고, text.upper()라고 써야 실행돼요.",
+   "en": "text.upper is the method itself; text.upper() runs it."
+  }
+ },
+ "strip-sides": {
+  "chapter": 8,
+  "name": {
+   "ko": "strip은 양쪽, lstrip은 왼쪽만",
+   "en": "strip trims both sides, lstrip only the left"
+  },
+  "card": {
+   "ko": "strip()은 양 끝, lstrip()은 왼쪽, rstrip()은 오른쪽 빈칸만 지워요.",
+   "en": "strip() trims both ends, lstrip() the left, rstrip() the right."
+  }
+ },
+ "print-vs-return": {
+  "chapter": 9,
+  "name": {
+   "ko": "print는 보여 줄 뿐, return이 값을 돌려준다",
+   "en": "print shows; return gives back"
+  },
+  "card": {
+   "ko": "함수 안의 print는 화면에 보여 주기만 해요. 함수를 부른 곳에서 값을 쓰려면 return으로 돌려줘야 해요.",
+   "en": "print inside a function only shows text. To use the value where you called it, return it."
+  }
+ },
+ "missing-return": {
+  "chapter": 9,
+  "name": {
+   "ko": "return이 없으면 None",
+   "en": "No return means None"
+  },
+  "card": {
+   "ko": "계산만 하고 return하지 않은 함수는 None을 돌려줘요.",
+   "en": "A function that calculates but never returns gives None."
+  }
+ },
+ "arg-order": {
+  "chapter": 9,
+  "name": {
+   "ko": "인자는 매개변수 순서대로 들어간다",
+   "en": "Arguments fill parameters in order"
+  },
+  "card": {
+   "ko": "can_cross(weight, limit)를 can_cross(100, w)로 부르면 weight에 100이 들어가요. 정의한 순서대로 넘겨요.",
+   "en": "can_cross(weight, limit) called as can_cross(100, w) puts 100 into weight. Pass values in the defined order."
+  }
+ },
+ "local-scope": {
+  "chapter": 9,
+  "name": {
+   "ko": "함수 안의 변수는 함수 밖에서 못 쓴다",
+   "en": "Function variables don't exist outside"
+  },
+  "card": {
+   "ko": "매개변수 weight는 can_cross 안에서만 있어요. 함수 밖에서는 그 값을 담은 변수(w)를 써요.",
+   "en": "The parameter weight only exists inside can_cross. Outside, use the variable that holds it (w)."
+  }
+ },
+ "extend-formula": {
+  "chapter": 1,
+  "name": {
+   "ko": "필요한 값이 준비된 뒤에 계산한다",
+   "en": "Calculate after the values exist"
+  },
+  "skill": true,
+  "card": {
+   "ko": "새 계산은 필요한 변수(boxes)가 만들어진 줄 아래에 둬야 해요.",
+   "en": "Put new calculations below the lines that create what they need."
+  }
+ },
+ "extend-input": {
+  "chapter": 2,
+  "name": {
+   "ko": "새 입력을 알맞은 순서에 받는다",
+   "en": "Read new input in the right order"
+  },
+  "skill": true,
+  "card": {
+   "ko": "입력이 들어오는 순서대로 input()을 배치해요.",
+   "en": "Place input() calls in the order values arrive."
+  }
+ },
+ "combine-conditions": {
+  "chapter": 3,
+  "name": {
+   "ko": "조건을 조합하고 순서를 정한다",
+   "en": "Combine conditions in the right order"
+  },
+  "skill": true,
+  "card": {
+   "ko": "새 조건이 기존 조건(한밤)을 덮어쓰지 않도록 elif 순서와 and를 생각해요.",
+   "en": "Order elif branches and use and so a new rule doesn't override existing ones."
+  }
+ },
+ "range-step": {
+  "chapter": 4,
+  "name": {
+   "ko": "range(시작, 끝, 간격)",
+   "en": "range(start, stop, step)"
+  },
+  "skill": true,
+  "card": {
+   "ko": "range(2, n + 1, 2)는 2, 4, 6, …처럼 2씩 건너뛰어요. 반복 안에서 % 2로 걸러도 돼요.",
+   "en": "range(2, n + 1, 2) counts 2, 4, 6, …; or filter with % 2 inside the loop."
+  }
+ },
+ "break-condition": {
+  "chapter": 5,
+  "name": {
+   "ko": "멈출 조건을 알맞은 때에 검사한다",
+   "en": "Check the stop condition at the right time"
+  },
+  "skill": true,
+  "card": {
+   "ko": "시각을 12시간제로 바꾸기 전에 밤인지 판단해 둬야 해요. 값이 바뀌기 전에 필요한 정보를 저장해요.",
+   "en": "Decide 'night' before converting to 12-hour time. Save information before you change the value."
+  }
+ },
+ "list-ops": {
+  "chapter": 6,
+  "name": {
+   "ko": "리스트를 원하는 자리에서 다룬다",
+   "en": "Work with lists at the right position"
+  },
+  "skill": true,
+  "card": {
+   "ko": "insert(0, x)로 맨 앞에 넣고, len()으로 개수를 세요.",
+   "en": "insert(0, x) puts x first; len() counts items."
+  }
+ },
+ "dict-accumulate": {
+  "chapter": 7,
+  "name": {
+   "ko": "딕셔너리에 값을 더해 간다",
+   "en": "Add up values in a dict"
+  },
+  "skill": true,
+  "card": {
+   "ko": "stock[item] = stock.get(item, 0) + qty 한 줄로 '있으면 더하고 없으면 새로' 처리해요.",
+   "en": "stock[item] = stock.get(item, 0) + qty adds to an existing count or starts a new one."
+  }
+ },
+ "slice-limit": {
+  "chapter": 8,
+  "name": {
+   "ko": "슬라이스로 길이를 맞춘다",
+   "en": "Trim length with slices"
+  },
+  "skill": true,
+  "card": {
+   "ko": "text[:7]은 앞 7글자예요. '최대 8칸'처럼 경계가 있으면 딱 8칸일 때를 꼭 확인해요.",
+   "en": "text[:7] is the first 7 characters. With a limit like 8, test exactly 8."
+  }
+ },
+ "write-function": {
+  "chapter": 9,
+  "name": {
+   "ko": "함수를 직접 만들고 return한다",
+   "en": "Write a function that returns"
+  },
+  "skill": true,
+  "card": {
+   "ko": "def로 함수를 만들고, 조건에 따라 알맞은 값을 return해요.",
+   "en": "Define with def and return the right value for each case."
+  }
+ }
+}
