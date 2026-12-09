@@ -22,7 +22,9 @@ const CHAPTERS = [
   { n: 9, ko: "함수", en: "Functions" },
 ];
 const LEVELS = ["easy", "normal", "hard"];
-const DAY_START = 9 * 60, DAY_END = 18 * 60, RUN_COST = 20, HINT_COST = 30, MAX_BUILDINGS = 3;
+// 퇴근 시각은 오늘 일감 수와 난이도로 정한다 (일감 하나에 쉬움 120분 · 보통 100분 · 어려움 100분, 늦어도 18시)
+const TASK_MINUTES = { easy: 120, normal: 100, hard: 100 };
+const DAY_START = 9 * 60, DAY_LATEST = 18 * 60, RUN_COST = 20, HINT_COST = 30, MAX_BUILDINGS = 3;
 
 let CONTENT = null, MC = {};
 const saved = loadSave();
@@ -136,9 +138,11 @@ function startDay() {
     seed: S.seed, level: S.level, adaptive, chapters: [...S.chapters].sort((a, b) => a - b), time: DAY_START, runs: 0, hints: 0, ended: false,
     buildings: chosen.map((def) => { const b = { def, tasks: buildTasks(def, rng, S.level, per, adaptive), ti: 0, ambient: null }; loadTask(b, 0); return b; }),
   };
+  const nTasks = day.buildings.reduce((k, b) => k + b.tasks.length, 0);
+  day.end = Math.min(DAY_LATEST, DAY_START + nTasks * (TASK_MINUTES[S.level] || 90));
   $("titleScreen").classList.remove("on"); $("resultScreen").classList.remove("on");
   closeBuilding(); renderBList();
-  say(T("morning"));
+  say(T("morning").replace("{end}", fmt(day.end)));
   updateHud();
   for (const b of day.buildings) refreshAmbient(b);
   if (!loadSave().tutorialDone) setTimeout(() => tutorial(0), 400);
@@ -254,7 +258,7 @@ function renderRows(b, upto = Infinity, running = -1) {
   const t = task(b), rows = $("rows"); rows.innerHTML = "";
   t.scenarios.forEach((s, i) => {
     const res = t.results && i < upto ? t.results[i] : null;
-    const reveal = !s.hidden || (res && !res.ok);
+    const reveal = !s.hidden || (res && !res.ok) || t.solved; // 해결한 뒤에는 숨은 주민도 보여 준다
     const r = document.createElement("div"); r.className = "row" + (i === running ? " run" : "") + (s.hidden ? " hidden-v" : "");
     r.appendChild(face(s.hidden ? "#9a7f96" : FACE_COLORS[i % FACE_COLORS.length]));
     const w = document.createElement("div"); w.className = "who";
@@ -314,8 +318,7 @@ $("runBtn").onclick = async () => {
     if (firstErr) setMsg((firstErr.line ? T("line") + " " + firstErr.line + ": " : "") + firstErr.error, true);
     else {
       const bad = t.results.findIndex((r) => !r.ok), s = t.scenarios[bad];
-      const lead = s.hidden ? T("hiddenFail") + "\n" : "";
-      setMsg(`${lead}${who(s)} (${inputText(s)})\n${T("expected")}:\n${s.expect}\n${T("got")}:\n${clip(show(t.results[bad].out), 200)}`, true);
+      showDiff(s, t.results[bad].out);
     }
   }
   busy = false; updateButtons(); updateHud();
@@ -323,6 +326,7 @@ $("runBtn").onclick = async () => {
 };
 function solved(b, t) {
   t.solved = true;
+  renderRows(b); // 해결했으니 숨은 주민도 공개
   bumpMc(t.mcs, true, t.runs > 2 || t.hintTier > 0);
   markEditor(b);
   toast(b.def.icon + " " + L(b.def.name) + " " + (t.type === "fix" ? T("fixedToast") : T("requestToast")));
@@ -395,28 +399,29 @@ $("resetBtn").onclick = () => {
 };
 
 // ---------- 시간·HUD·끝 ----------
-function spend(min) { day.time = Math.min(DAY_END, day.time + min); }
+function spend(min) { day.time = Math.min(day.end, day.time + min); }
 function fmt(t) { return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }
 function countTasks() { const all = day.buildings.flatMap((b) => b.tasks); return [all.filter((t) => t.solved).length, all.length]; }
 function updateHud() {
   $("coins").textContent = loadSave().coins || 0;
   if (!day) return;
-  $("clockText").textContent = fmt(day.time);
-  $("clock").classList.toggle("warn", DAY_END - day.time <= 90);
+  $("clockText").textContent = fmt(day.time) + " / " + fmt(day.end);
+  $("clock").title = T("closeAt") + " " + fmt(day.end);
+  $("clock").classList.toggle("warn", day.end - day.time <= 90);
   const [d, n] = countTasks();
   $("fixedText").textContent = `${d}/${n}`;
 }
 function checkEnd() {
   if (!day || day.ended) return;
   const all = day.buildings.every(isDone);
-  if (!all && day.time < DAY_END) return;
+  if (!all && day.time < day.end) return;
   day.ended = true; updateButtons();
   // 못 끝낸 일감(손을 댔거나 열려 있던 것)은 '힘들었던 개념'으로 기록
   for (const b of day.buildings) for (const t of b.tasks) if (!t.solved && (t.runs || t === task(b))) bumpMc(t.mcs, false, true);
   const [d] = countTasks();
-  const coins = d * 40 + Math.floor((DAY_END - day.time) / 30) * 5;
+  const coins = d * 40 + Math.floor((day.end - day.time) / 30) * 5;
   writeSave({ coins: (loadSave().coins || 0) + coins, days: (loadSave().days || 0) + 1 });
-  day.time = DAY_END; updateHud();
+  day.time = day.end; updateHud();
   say(all ? T("eveningGood") : T("eveningBad"));
   setTimeout(() => showResult(coins), 1600);
 }
@@ -437,12 +442,21 @@ function renderNotes() {
   const seen = new Map();
   for (const b of day.buildings) for (const t of b.tasks) {
     if (!t.solved && !t.runs && t !== task(b)) continue;
-    for (const mc of t.mcs) if (!seen.has(mc) || t.solved) seen.set(mc, { ok: !!t.solved, b });
+    // 힌트를 봤거나 세 번 넘게 실행해서 풀었으면 '다시 보기'
+    const state = !t.solved ? "no" : t.hintTier > 0 || t.runs > 3 ? "review" : "ok";
+    for (const mc of t.mcs) {
+      const prev = seen.get(mc), rank = { no: 0, review: 1, ok: 2 };
+      if (!prev || rank[state] < rank[prev.state]) seen.set(mc, { state, b });
+    }
   }
-  for (const [mc, v] of seen) {
+  const order = { no: 0, review: 1, ok: 2 };
+  for (const [mc, v] of [...seen].sort((a, b) => order[a[1].state] - order[b[1].state])) {
     const m = MC[mc]; if (!m) continue;
-    const d = document.createElement("div"); d.className = "note " + (v.ok ? "ok" : "no");
-    const h = document.createElement("b"); h.textContent = (v.ok ? "✓ " : "… ") + v.b.def.icon + " " + L(m.name);
+    const d = document.createElement("div"); d.className = "note " + v.state;
+    const h = document.createElement("b");
+    const mark = v.state === "ok" ? "✓ " : v.state === "review" ? "↺ " : "… ";
+    const tag = v.state === "ok" ? "" : " · " + T(v.state === "review" ? "noteReview" : "noteOpen");
+    h.textContent = mark + v.b.def.icon + " " + L(m.name) + tag;
     const p = document.createElement("p"); p.textContent = L(m.card);
     d.append(h, p); el.appendChild(d);
   }
@@ -458,6 +472,31 @@ $("againBtn").onclick = () => { S.seed = randSeed(); S.seedTyped = false; $("res
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
 function say(html) { $("bubble").innerHTML = html; }
 function setMsg(text, err = false) { const m = $("msg"); m.textContent = text; m.classList.toggle("err", !!err); }
+// 기대한 결과와 실제 결과를 나란히 두고, 서로 다른 줄에 색을 칠한다
+function showDiff(s, out) {
+  const exp = s.expect.split("\n"), got = String(out).split("\n");
+  const n = Math.max(exp.length, got.length);
+  const col = (lines, other, cls) => {
+    const d = document.createElement("div"); d.className = "dcol";
+    for (let i = 0; i < Math.min(n, 12); i++) {
+      const p = document.createElement("div");
+      const v = lines[i];
+      p.className = "dl" + (v !== other[i] ? " " + cls : "");
+      p.textContent = v === undefined ? T("noLine") : v === "" ? " " : clip(v, 80);
+      d.appendChild(p);
+    }
+    if (n > 12) { const p = document.createElement("div"); p.className = "dl"; p.textContent = "…"; d.appendChild(p); }
+    return d;
+  };
+  const m = $("msg"); m.textContent = ""; m.classList.add("err");
+  const head = document.createElement("div");
+  head.textContent = (s.hidden ? T("hiddenFail") + "\n" : "") + `${who(s)} (${inputText(s)})`;
+  const grid = document.createElement("div"); grid.className = "diff";
+  const h1 = document.createElement("b"); h1.textContent = T("expected");
+  const h2 = document.createElement("b"); h2.textContent = T("got");
+  grid.append(h1, h2, col(exp, got, "dexp"), col(out === "" ? [] : got, exp, "dgot"));
+  m.append(head, grid);
+}
 function toast(text, bad = false) { const t = $("toast"); t.textContent = text; t.classList.toggle("bad", bad); t.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = "none"; }, 1800); }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -524,7 +563,7 @@ $("helpBtn").setAttribute("aria-label", T("help"));
 
 // ---------- 게임 API (검증 도구용) ----------
 window.__GA__ = {
-  state: () => day && { seed: day.seed, level: day.level, adaptive: day.adaptive, time: day.time, runs: day.runs, ended: day.ended,
+  state: () => day && { seed: day.seed, level: day.level, adaptive: day.adaptive, time: day.time, end: day.end, runs: day.runs, ended: day.ended,
     buildings: day.buildings.map((b) => ({ id: b.def.id, ti: b.ti, done: isDone(b), code: task(b) ? task(b).code : null,
       tasks: b.tasks.map((t) => ({ type: t.type, mcs: t.mcs, bugs: (t.bugs || []).map((x) => x.id), req: t.req ? t.req.id : null, solved: !!t.solved })) })) },
   open: (id) => { const b = day && day.buildings.find((x) => x.def.id === id); if (b) openBuilding(b); return !!b; },

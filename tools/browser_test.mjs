@@ -101,6 +101,8 @@ async function playDay(level, seed, viewport, shotName) {
   const notes = await page.locator("#rNotes .note").count();
   const code = await page.textContent("#rCode");
   check(notes > 0 && /^BV-\d{4}-/.test(code), `${level}: 결과 화면 수리 노트 ${notes}장, 완료 코드 ${code}`);
+  const kinds = await page.evaluate(() => [...document.querySelectorAll("#rNotes .note")].map((n) => n.classList[1]));
+  check(kinds.every((k) => ["ok", "review", "no"].includes(k)), `${level}: 수리 노트가 바로 해결/다시 보기/못 끝냄으로 나뉨 (${[...new Set(kinds)]})`);
   if (shotName) await page.screenshot({ path: join(SHOTS, shotName + "-result.png") });
   await page.goto(ORIGIN + "teacher.html");
   await page.fill("#inp", ["토리, BV-0000-1000000-XXXX", code].join(String.fromCharCode(10)));
@@ -147,9 +149,29 @@ await playDay("easy", "2468", { width: 1280, height: 800 });
   await page.click("#ta"); await page.keyboard.type(" ");
   const errAfter = await page.locator("#linesBg .err").count();
   check(errBefore === 1 && errAfter === 0, "고치기 시작하면 지난 오류 표시가 지워짐");
+  // 다른 줄 색 표시: 출력이 한 줄 더 많으면 실제 결과 쪽 그 줄이 빨갛게
+  await page.evaluate((c) => window.__GA__.setCode(c + "print('extra')" + String.fromCharCode(10)), def.code);
+  await page.click("#runBtn"); await waitIdle(page);
+  check(await page.locator("#msg .dl.dgot").count() > 0, "실패 메시지에서 다른 줄이 색으로 표시됨");
+  const st2 = await page.evaluate(() => window.__GA__.state());
+  check(st2.end > 540 && st2.end < 1080 && (await page.textContent("#clockText")).includes(" / "), `퇴근 시각이 일감 수로 정해짐 (${st2.end})`);
   await page.evaluate((c) => window.__GA__.setCode(c), def.code);
   await page.click("#runBtn"); await waitIdle(page);
   check(await page.locator("#bubble .card-line").count() > 0, "고친 직후 말풍선에 개념 카드가 나옴");
+  const shown = await page.locator(".row.hidden-v .want").allTextContents();
+  check(shown.length > 0 && shown.every((x) => x !== "???"), "해결한 뒤에는 숨은 주민의 기대 결과가 공개됨");
+  await ctx.close();
+}
+
+// 정사각형에 가까운 데스크톱 창: 마을을 위, 코드를 아래로 쌓아 빈 하늘을 없앤다
+{
+  const { page, ctx } = await newPage({ viewport: { width: 1000, height: 1000 } });
+  await page.addInitScript(() => localStorage.setItem("bugville-save", JSON.stringify({ tutorialDone: true, lastChapters: [1] })));
+  await page.goto(ORIGIN + "index.html"); await waitReady(page);
+  await page.click("#startBtn"); await page.click("#bList .bitem");
+  const tb = await page.evaluate(() => document.getElementById("townBox").getBoundingClientRect().toJSON());
+  check(tb.width > 900 && tb.height < 500, `세로로 긴 창: 마을 ${Math.round(tb.width)}×${Math.round(tb.height)}`);
+  await page.screenshot({ path: join(SHOTS, "v2-square.png") });
   await ctx.close();
 }
 
