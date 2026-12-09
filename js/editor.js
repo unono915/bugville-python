@@ -26,17 +26,29 @@ export class Editor {
     ta.addEventListener("input", () => this.render(true));
     ta.addEventListener("keydown", (e) => this.key(e));
   }
-  set(code) { this.ta.value = code.replace(/\n$/, ""); this.render(false); }
+  set(code) { this.ta.value = code.replace(/\n$/, ""); this.lineCount = undefined; this.render(false); }
   get() { return this.ta.value + "\n"; }
   mark(hint, err) { this.hintLines = hint; this.errLines = err; this.render(false); }
+  // 줄을 넣거나 지우면 힌트 줄 번호를 그만큼 옮긴다 (커서 아래 줄만)
+  shiftHints(lines) {
+    const delta = lines.length - (this.lineCount ?? lines.length);
+    if (!delta || !this.hintLines.length) return;
+    const caret = this.ta.value.slice(0, this.ta.selectionStart).split(NL).length;
+    const from = delta > 0 ? caret - delta : caret;
+    this.hintLines = this.hintLines
+      .filter((h) => delta > 0 || h <= from || h > from - delta)
+      .map((h) => (h > from ? h + delta : h));
+  }
   render(changed) {
     const lines = this.ta.value.split("\n");
+    if (changed) { this.errLines = []; this.shiftHints(lines); } // 고치기 시작하면 지난 실행의 오류 표시는 지운다
+    this.lineCount = lines.length;
     this.hl.innerHTML = lines.map(highlightLine).join("\n") + "\n";
     this.gutter.textContent = lines.map((_, i) => i + 1).join("\n");
     this.bg.innerHTML = lines.map((_, i) => `<div class="${this.errLines.includes(i + 1) ? "err" : this.hintLines.includes(i + 1) ? "hint" : ""}"></div>`).join("");
     this.ta.style.height = this.hl.offsetHeight + "px";
     this.ta.style.width = Math.max(this.hl.scrollWidth, this.wrap.clientWidth) + "px";
-    if (changed) { this.errLines = []; this.onChange && this.onChange(this.get()); }
+    if (changed) this.onChange && this.onChange(this.get());
   }
   insert(text) {
     this.ta.focus();

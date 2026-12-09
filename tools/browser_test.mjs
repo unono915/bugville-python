@@ -127,6 +127,45 @@ await playDay("easy", "2468", { width: 1280, height: 800 });
   const hidden = await page.locator(".row.hidden-v .want").allTextContents();
   check(hidden.length > 0 && hidden.every((x) => x === "???"), "숨은 주민의 기대 결과가 실행 전에는 가려짐");
   await page.screenshot({ path: join(SHOTS, "v2-lamp-open.png") });
+
+  // 학생 플레이 테스트에서 고친 것들
+  const st = await page.evaluate(() => window.__GA__.state());
+  const def = (await page.evaluate(() => window.__GA__.content())).buildings.find((x) => x.id === st.buildings[0].id);
+  const bug = def.bugs.find((x) => x.id === st.buildings[0].tasks[0].bugs[0]);
+  await page.click("#hintBtn");
+  const bub = await page.textContent("#bubble");
+  check(bub.includes(bug.symptom.ko) && bub.includes("💡1"), "힌트를 열어도 증상이 말풍선 맨 위에 남음");
+  const hintIdx = () => page.evaluate(() => [...document.querySelectorAll("#linesBg div")].map((d, i) => (d.className === "hint" ? i + 1 : 0)).filter(Boolean));
+  const before = await hintIdx();
+  await page.evaluate(() => { const ta = document.getElementById("ta"); ta.focus(); const e = ta.value.indexOf(String.fromCharCode(10)); ta.setSelectionRange(e, e); });
+  await page.keyboard.press("Enter");
+  const after = await hintIdx();
+  check(before.length > 0 && JSON.stringify(after) === JSON.stringify(before.map((x) => x + 1)), `줄을 넣으면 힌트 줄도 따라 내려감 ${before}→${after}`);
+  await page.evaluate(() => window.__GA__.setCode("hour = int(input()\n"));
+  await page.click("#runBtn"); await waitIdle(page);
+  const errBefore = await page.locator("#linesBg .err").count();
+  await page.click("#ta"); await page.keyboard.type(" ");
+  const errAfter = await page.locator("#linesBg .err").count();
+  check(errBefore === 1 && errAfter === 0, "고치기 시작하면 지난 오류 표시가 지워짐");
+  await page.evaluate((c) => window.__GA__.setCode(c), def.code);
+  await page.click("#runBtn"); await waitIdle(page);
+  check(await page.locator("#bubble .card-line").count() > 0, "고친 직후 말풍선에 개념 카드가 나옴");
+  await ctx.close();
+}
+
+// 휴대폰: 실패 뒤에도 편집기가 넉넉하고, 주민 칸 이름이 읽히고, 타이틀이 넘치지 않는다
+{
+  const { page, ctx } = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.addInitScript(() => localStorage.setItem("bugville-save", JSON.stringify({ tutorialDone: true, lastChapters: [6], lastLevel: "hard" })));
+  await page.goto(ORIGIN + "index.html"); await waitReady(page);
+  const seedRight = await page.evaluate(() => document.getElementById("seed").getBoundingClientRect().right);
+  check(seedRight <= 390, `휴대폰 타이틀: 마을 번호 칸이 화면 안 (${Math.round(seedRight)})`);
+  await page.click("#startBtn");
+  await page.click("#bList .bitem");
+  await page.click("#runBtn"); await waitIdle(page);
+  const m = await page.evaluate(() => ({ ed: document.getElementById("editor").getBoundingClientRect().height, who: document.querySelector("#rows .who").getBoundingClientRect().width, sw: document.documentElement.scrollWidth }));
+  check(m.ed >= 125 && m.who >= 200 && m.sw <= 390, `휴대폰 실패 뒤: 편집기 ${Math.round(m.ed)}px, 이름 칸 ${Math.round(m.who)}px, 가로 ${m.sw}`);
+  await page.screenshot({ path: join(SHOTS, "v2-phone-fail.png") });
   await ctx.close();
 }
 

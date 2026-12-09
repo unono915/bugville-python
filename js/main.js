@@ -67,7 +67,6 @@ function renderTitle() {
   $("seed").value = S.seed; $("nick").value = S.nick;
 }
 $("diceBtn").onclick = () => { S.seed = randSeed(); S.seedTyped = false; $("seed").value = S.seed; };
-$("diceBtn").setAttribute("aria-label", T("newSeed"));
 $("seed").oninput = () => { $("seed").value = $("seed").value.replace(/\D/g, "").slice(0, 4); S.seed = $("seed").value; S.seedTyped = true; };
 $("nick").oninput = () => { S.nick = $("nick").value.trim(); };
 $("startBtn").onclick = () => { if (!/^\d{4}$/.test(S.seed)) { S.seed = randSeed(); S.seedTyped = false; } startDay(); };
@@ -192,10 +191,21 @@ function openBuilding(b) {
   }
   updateButtons();
 }
+// 말풍선: 증상(또는 의뢰)은 항상 맨 위에 두고, 본 힌트는 그 아래에 붙인다. 해결하면 개념 카드.
 function taskBubble(b) {
   const t = task(b);
+  if (t.solved) return learnedHtml(b, t);
   const head = t.type === "fix" ? "❗ <b>" + esc(L(b.def.name)) + "</b> — " : "📜 <b>" + T("requestLabel") + " · " + esc(L(t.req.title)) + "</b><br>";
-  return head + esc(t.title);
+  const hints = [];
+  for (let k = 0; k < t.hintTier; k++) hints.push(`<div class="hint-line">💡${k + 1} ` + esc(L(t.hints[k])) + "</div>");
+  return head + esc(t.title) + hints.join("");
+}
+// 고친 직후 보여 주는 개념 카드: 무엇을 바로잡았는지(또는 새로 익혔는지) 바로 짚는다
+function learnedHtml(b, t) {
+  const head = t.type === "fix" ? T("learnedFix") : T("learnedReq");
+  const cards = t.mcs.map((mc) => MC[mc]).filter(Boolean)
+    .map((m) => `<div class="card-line"><b>${esc(L(m.name))}</b><br>${esc(L(m.card))}</div>`).join("");
+  return `✨ <b>${esc(L(b.def.name))}</b> — ${head}${cards}`;
 }
 function closeBuilding() {
   current = null;
@@ -213,8 +223,9 @@ function setStateTag() {
 }
 // 줄 표시: 쉬움은 처음부터, 보통은 힌트 2단계를 본 뒤, 어려움은 없음
 function showLines(b) { const t = task(b); return !!t && !t.solved && (day.level === "easy" || (day.level === "normal" && t.hintTier >= 2)); }
-function markEditor(b, errLine) { editor.mark(showLines(b) ? task(b).lines : [], errLine ? [errLine] : []); }
-editor.onChange = (code) => { const t = task(current); if (t && !t.solved) t.code = code; };
+// 학생이 줄을 넣거나 지우면 편집기가 옮겨 둔 힌트 줄(markLines)을 쓴다
+function markEditor(b, errLine) { const t = task(b); editor.mark(showLines(b) ? t.markLines || t.lines : [], errLine ? [errLine] : []); }
+editor.onChange = (code) => { const t = task(current); if (t && !t.solved) { t.code = code; if (showLines(current)) t.markLines = editor.hintLines.slice(); } };
 
 // ---------- 시나리오 표 ----------
 function face(color) {
@@ -316,15 +327,13 @@ function solved(b, t) {
   markEditor(b);
   toast(b.def.icon + " " + L(b.def.name) + " " + (t.type === "fix" ? T("fixedToast") : T("requestToast")));
   setMsg(t.type === "fix" ? T("fixedMsg") : T("requestDone"));
+  say(learnedHtml(b, t));
   const next = b.tasks[b.ti + 1];
   if (next) {
     $("nextBtn").hidden = false;
     $("nextBtn").textContent = next.type === "request" ? T("nextRequest") : T("nextFix");
     updateButtons();
-  } else {
-    b.ti = b.tasks.length;
-    say("<b>" + esc(L(b.def.name)) + "</b> — " + T("thanks"));
-  }
+  } else b.ti = b.tasks.length;
   refreshAmbient(b); setStateTag(); renderBList();
 }
 $("nextBtn").onclick = () => {
@@ -377,14 +386,12 @@ $("hintBtn").onclick = () => {
   const b = current; if (!hintAllowed(b) || busy) return;
   const t = task(b);
   if (t.hintTier < 2) { t.hintTier++; day.hints++; if (day.level === "normal") spend(HINT_COST); }
-  const lines = [];
-  for (let k = 0; k < t.hintTier; k++) lines.push(`💡${k + 1} ` + esc(L(t.hints[k])));
-  say(lines.join("<br>"));
+  say(taskBubble(b));
   markEditor(b); updateButtons(); updateHud(); checkEnd();
 };
 $("resetBtn").onclick = () => {
   const t = task(current); if (!t || t.solved) return;
-  t.code = t.start; editor.set(t.code); markEditor(current); setMsg(T("resetDone"));
+  t.code = t.start; t.markLines = null; editor.set(t.code); markEditor(current); setMsg(T("resetDone"));
 };
 
 // ---------- 시간·HUD·끝 ----------

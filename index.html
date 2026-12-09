@@ -56,8 +56,10 @@
   <div class="label" data-t="pickLevel">난이도</div>
   <div class="opts lvl" id="levelOpts"></div>
   <div class="small" id="levelDesc"></div>
-  <div class="field"><input id="nick" maxlength="12" placeholder="닉네임 (선택)" aria-label="닉네임"><input id="seed" inputmode="numeric" maxlength="4" style="max-width:120px" aria-label="시드"></div>
-  <div class="actions" style="margin-top:14px"><button class="btn" id="diceBtn">🎲</button><button class="btn run" id="startBtn" data-t="start">▶ 마을로 출근</button></div>
+  <div class="field"><input id="nick" maxlength="12" placeholder="닉네임 (선택)" aria-label="닉네임"></div>
+  <div class="seed-row"><label for="seed" data-t="seedLabel2">마을 번호</label><input id="seed" inputmode="numeric" maxlength="4"><button class="opt" id="diceBtn" data-t="diceLabel">🎲 다른 마을</button></div>
+  <p class="small" data-t="seedHelp">선생님이 알려 준 번호를 넣으면 반 친구들과 같은 마을에서 시작해요.</p>
+  <div class="actions" style="margin-top:10px"><button class="btn run" id="startBtn" data-t="start">▶ 마을로 출근</button></div>
   <p class="small" id="engineNote"></p>
   <p class="small"><a href="teacher.html" data-t="teacherLink">선생님 확인 화면 (완료 코드 검증)</a></p>
 </div></div>
